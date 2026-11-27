@@ -1,3 +1,1 @@
-User-agent: *
-Allow: /
-Sitemap: https://pirashankidukan.github.io/dhan-token-website/sitemap.xml
+
