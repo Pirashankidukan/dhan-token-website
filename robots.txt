@@ -1,7 +1,5 @@
 # DHAN TOKEN - Robots.txt
-
 User-agent: *
 Allow: /
-
 # Sitemap location
 Sitemap: https://pirashankidukan.github.io/dhan-token-website/sitemap.xml
