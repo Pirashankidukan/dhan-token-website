@@ -8,7 +8,7 @@
   <style>
     :root { --gold:#d6b45c; --gold2:#f1d98b; --bg:#080808; --panel:#141414; --muted:#b8b1a0; --line:#3b321e; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:#f7f3e9; font:16px/1.65 Arial, sans-serif; }
+    body { margin:0; background:var(--bg); color:#f7f3e9; font:16px/1.65 Arial,sans-serif; }
     header { padding:28px 18px; text-align:center; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#17130a,#080808); }
     .logo { width:66px; height:66px; object-fit:contain; border:1px solid var(--gold); border-radius:50%; padding:5px; }
     h1,h2,h3 { color:var(--gold2); line-height:1.2; }
@@ -25,6 +25,18 @@
     .big { font-size:clamp(24px,4vw,34px); font-weight:bold; color:var(--gold2); }
     .muted { color:var(--muted); }
     .allocation { margin:26px 0; }
+    .chart-layout { display:grid; grid-template-columns:minmax(220px, .9fr) minmax(250px,1.1fr); align-items:center; gap:28px; margin:22px 0 10px; }
+    .donut-wrap { display:grid; place-items:center; padding:12px; }
+    .donut { width:min(270px,70vw); aspect-ratio:1; border-radius:50%; background:conic-gradient(#f1d98b 0 40%,#c99d43 40% 60%,#98712d 60% 80%,#e8c76e 80% 90%,#6f5528 90% 100%); position:relative; box-shadow:0 0 28px #d6b45c22; }
+    .donut::after { content:""; position:absolute; inset:25%; border-radius:50%; background:var(--panel); border:1px solid var(--line); }
+    .donut-center { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .donut-center strong { color:var(--gold2); font-size:clamp(20px,4vw,28px); line-height:1.2; }
+    .donut-center span { color:var(--muted); font-size:13px; }
+    .legend { display:grid; gap:13px; }
+    .legend-item { display:grid; grid-template-columns:13px 1fr auto; align-items:center; gap:10px; }
+    .swatch { width:12px; height:12px; border-radius:3px; }
+    .legend-item strong { color:#f7f3e9; }
+    .legend-item span:last-child { color:var(--gold2); font-weight:bold; white-space:nowrap; }
     .item { margin:18px 0; }
     .item-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .bar { height:13px; background:#302a1d; border-radius:20px; overflow:hidden; margin-top:8px; }
@@ -32,6 +44,7 @@
     ul { padding-left:22px; }
     footer { text-align:center; border-top:1px solid var(--line); padding:24px 14px; color:var(--muted); }
     a.back { color:var(--gold2); }
+    @media(max-width:620px) { .chart-layout { grid-template-columns:1fr; gap:8px; } .donut { width:230px; } .legend { max-width:420px; width:100%; margin:auto; } }
   </style>
 </head>
 <body>
@@ -62,7 +75,26 @@
     </section>
 
     <section class="card allocation">
-      <h2>Proposed Allocation</h2>
+      <h2>Distribution at a Glance</h2>
+      <p class="muted">Proposed allocation of the 200,000 DHAN total supply.</p>
+      <div class="chart-layout">
+        <div class="donut-wrap">
+          <div class="donut" role="img" aria-label="Proposed allocation chart: Community Rewards 40 percent, Development 20 percent, Ecosystem and DAO 20 percent, Founder Allocation 10 percent, Reserve 10 percent.">
+            <div class="donut-center"><strong>200,000</strong><span>DHAN · Proposed</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><i class="swatch" style="background:#f1d98b"></i><strong>Community Rewards</strong><span>40% · 80,000</span></div>
+          <div class="legend-item"><i class="swatch" style="background:#c99d43"></i><strong>Development</strong><span>20% · 40,000</span></div>
+          <div class="legend-item"><i class="swatch" style="background:#98712d"></i><strong>Ecosystem &amp; DAO</strong><span>20% · 40,000</span></div>
+          <div class="legend-item"><i class="swatch" style="background:#e8c76e"></i><strong>Founder Allocation</strong><span>10% · 20,000</span></div>
+          <div class="legend-item"><i class="swatch" style="background:#6f5528"></i><strong>Reserve</strong><span>10% · 20,000</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card allocation">
+      <h2>Proposed Allocation Details</h2>
       <div class="item"><div class="item-top"><strong>Community Rewards</strong><strong>40% · 80,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:40%"></div></div></div>
       <div class="item"><div class="item-top"><strong>Development</strong><strong>20% · 40,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:20%"></div></div></div>
       <div class="item"><div class="item-top"><strong>Ecosystem &amp; DAO</strong><strong>20% · 40,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:20%"></div></div></div>
