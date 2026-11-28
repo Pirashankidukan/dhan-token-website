@@ -1,1 +1,58 @@
+/* DHAN PREMIUM BACKGROUND */
 
+body {
+  background:
+    radial-gradient(
+      ellipse at 12% 14%,
+      rgba(190, 82, 34, 0.22),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 88% 30%,
+      rgba(214, 180, 92, 0.15),
+      transparent 31%
+    ),
+    radial-gradient(
+      ellipse at 52% 88%,
+      rgba(125, 62, 30, 0.13),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #080808 0%,
+      #100d09 48%,
+      #070707 100%
+    ) !important;
+
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+header {
+  background: rgba(9, 9, 9, 0.84) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card,
+.step,
+details {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(35, 27, 17, 0.91),
+      rgba(12, 12, 12, 0.89)
+    ) !important;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+a:hover {
+  text-shadow: 0 0 12px rgba(223, 183, 92, 0.35);
+}
+
+::selection {
+  background: rgba(223, 183, 92, 0.35);
+  color: #fff8e6;
+}
