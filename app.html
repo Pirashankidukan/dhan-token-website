@@ -284,6 +284,47 @@ body.menu-open .drawer-backdrop{display:block}
   margin:18px 8px 8px;
 }
 
+/* ABOUT DHAN SUBMENU */
+.about-toggle{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 10px;
+  margin:4px 0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#191919;
+  color:#e7e0d2;
+  text-align:left;
+  font-size:13px;
+}
+.about-chevron{
+  color:var(--light);
+  font-size:18px;
+  transition:transform .2s ease;
+}
+.about-toggle[aria-expanded="true"] .about-chevron{
+  transform:rotate(180deg);
+}
+.about-submenu{
+  margin:5px 0 10px 10px;
+  padding-left:9px;
+  border-left:1px solid var(--line);
+}
+.about-submenu[hidden]{display:none}
+.about-submenu a{
+  padding:12px 10px;
+  margin:4px 0;
+  background:#191919;
+  color:#e7e0d2;
+  font-size:12px;
+}
+.about-submenu a span{
+  color:var(--gold);
+  margin-right:8px;
+}
+
 /* JOIN OUR COMMUNITY */
 .social-row{
   display:flex;
@@ -470,6 +511,7 @@ body.menu-open .drawer-backdrop{display:block}
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
 <aside class="drawer" aria-label="Main menu">
+
   <div class="drawer-head">
     <strong>DHAN TOKEN MENU</strong>
     <button class="icon-btn" id="closeMenu" aria-label="Close menu">×</button>
@@ -482,57 +524,68 @@ body.menu-open .drawer-backdrop{display:block}
   <a href="#community" data-page="Community">◎ &nbsp; Community</a>
   <a href="#browser" data-page="Browser">⌕ &nbsp; Browser</a>
 
+  <!-- ABOUT DHAN: FIVE OPTIONS -->
   <div class="group-label">ABOUT DHAN</div>
-  <a href="index.html">Official Website</a>
-  <a href="about.html">About DHAN</a>
-  <a href="tokenomics.html">Tokenomics</a>
-  <a href="whitepaper.html">Whitepaper</a>
-  <a href="principles.html">Principles</a>
-  <a href="roadmap.html">Roadmap</a>
-  <a href="organization.html">Organization</a>
-  <a href="faq.html">FAQ</a>
-  <a href="policy.html">Policy</a>
 
+  <button
+    class="about-toggle"
+    id="aboutToggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="aboutSubmenu">
+    <span>About DHAN</span>
+    <span class="about-chevron">⌄</span>
+  </button>
+
+  <div class="about-submenu" id="aboutSubmenu" hidden>
+    <a href="whitepaper.html"><span>01</span> Whitepaper</a>
+    <a href="index.html"><span>02</span> Website</a>
+    <a href="faq.html"><span>03</span> FAQ</a>
+    <a href="policy.html"><span>04</span> Policies</a>
+    <a href="organization.html"><span>05</span> Team</a>
+  </div>
+
+  <!-- JOIN OUR COMMUNITY -->
   <div class="group-label">JOIN OUR COMMUNITY</div>
 
   <div class="social-row" aria-label="DHAN TOKEN social platforms">
 
-    <span class="social-item" aria-label="YouTube link coming soon">
+    <span class="social-item">
       <span class="social-icon youtube">▶</span>
       <span>YouTube</span>
     </span>
 
-    <span class="social-item" aria-label="Facebook link coming soon">
+    <span class="social-item">
       <span class="social-icon facebook">f</span>
       <span>Facebook</span>
     </span>
 
-    <span class="social-item" aria-label="Instagram link coming soon">
+    <span class="social-item">
       <span class="social-icon instagram">◎</span>
       <span>Instagram</span>
     </span>
 
-    <span class="social-item" aria-label="LinkedIn link coming soon">
+    <span class="social-item">
       <span class="social-icon linkedin">in</span>
       <span>LinkedIn</span>
     </span>
 
-    <span class="social-item" aria-label="Telegram link coming soon">
+    <span class="social-item">
       <span class="social-icon telegram">➤</span>
       <span>Telegram</span>
     </span>
 
-    <span class="social-item" aria-label="Discord link coming soon">
+    <span class="social-item">
       <span class="social-icon discord">◈</span>
       <span>Discord</span>
     </span>
 
-    <span class="social-item" aria-label="X link coming soon">
+    <span class="social-item">
       <span class="social-icon x-brand">𝕏</span>
       <span>X</span>
     </span>
 
-    <span class="social-item" aria-label="Reddit link coming soon">
+    <span class="social-item">
       <span class="social-icon reddit">●</span>
       <span>Reddit</span>
     </span>
@@ -542,6 +595,7 @@ body.menu-open .drawer-backdrop{display:block}
   <p class="social-note">
     Official social links will be added here soon.
   </p>
+
 </aside>
 
 <nav class="bottom-nav" aria-label="Bottom navigation">
@@ -596,6 +650,19 @@ document.querySelectorAll('.action').forEach(button=>{
   });
 });
 
+/* ABOUT DHAN OPEN / CLOSE */
+const aboutToggle = document.getElementById('aboutToggle');
+const aboutSubmenu = document.getElementById('aboutSubmenu');
+
+aboutToggle.addEventListener('click',()=>{
+  const isExpanded =
+    aboutToggle.getAttribute('aria-expanded') === 'true';
+
+  aboutToggle.setAttribute('aria-expanded',String(!isExpanded));
+  aboutSubmenu.hidden = isExpanded;
+});
+
+/* BOTTOM AND APP MENU */
 document.querySelectorAll('[data-page]').forEach(button=>{
   button.addEventListener('click',event=>{
     const page = button.dataset.page;
