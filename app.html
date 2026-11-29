@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Preview the DHAN TOKEN community app interface. Demo only; no live mining, wallet, or blockchain functions.">
+<title>DHAN TOKEN App Preview</title>
+<style>
+:root{--bg:#080808;--panel:#14120d;--gold:#dfb75c;--text:#f5f0e4;--muted:#bdb5a5;--line:#493b20}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30230d 0,#080808 48%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+a{color:var(--gold)}.wrap{max-width:560px;margin:auto;padding:20px 16px 105px}
+.top{display:flex;align-items:center;gap:12px;padding:8px 2px 20px}.top img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}.brand{font-weight:800;letter-spacing:2px;color:var(--gold)}.sub{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--gold);font-size:11px;letter-spacing:1px}
+.card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:18px;padding:20px;margin:13px 0;box-shadow:0 12px 30px #0005}
+h1{font-size:27px;margin:10px 0 5px}h2{font-size:18px;color:var(--gold);margin:0 0 12px}p{color:var(--muted);margin:7px 0}
+.balance{font-size:36px;font-weight:800;color:var(--gold);margin:10px 0}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px}
+button{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#f0cf7d,#bd8d35);color:#171108;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:#211b10;color:var(--gold);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0d0c0a;border:1px solid #332a19;border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+.notice{font-size:12px;border-left:3px solid var(--gold);padding:10px 12px;background:#19150c;color:#d8c99f;border-radius:0 10px 10px 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0b0a08f5;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.tab{flex:1;max-width:112px;background:transparent;color:var(--muted);border:0;padding:8px 2px;font-size:11px;font-weight:600;border-radius:10px}.tab.active{color:var(--gold);background:#211b10}
+.tab .ico{display:block;font-size:19px;margin-bottom:3px}.back{display:inline-block;margin:0 0 12px;text-decoration:none;font-size:13px}
+.hidden{display:none}.progress{height:8px;border-radius:99px;background:#302817;overflow:hidden;margin:12px 0}.progress span{display:block;width:0;height:100%;background:var(--gold)}
+@media(min-width:600px){.wrap{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to DHAN TOKEN website</a>
+<div class="top"><img src="dhan-token-logo.jpg" alt="DHAN TOKEN logo"><div><div class="brand">DHAN TOKEN</div><div class="sub">Community App · Interface Preview</div></div></div>
+<div class="pill">DEMO PREVIEW · NOT A LIVE APP</div>
+<section id="home" class="screen">
+<h1>Welcome to DHAN</h1><p>A community-first digital ecosystem concept.</p>
+<div class="card"><div class="label">Demo balance</div><div class="balance">0.00 DHAN</div><p>No tokens have been issued or credited.</p><button onclick="show('mining')">Explore Mining UI</button></div>
+<div class="grid"><div class="stat"><strong>24 Hours</strong><span>Proposed session cycle</span></div><div class="stat"><strong>5 Tabs</strong><span>App navigation preview</span></div></div>
+<div class="card"><h2>Community first</h2><p>Explore the planned DHAN experience: Home, Mining, Wallet, Community and Browser.</p></div>
+</section>
+<section id="mining" class="screen hidden">
+<h1>Mining Dashboard</h1><p>Preview of the proposed 24-hour participation screen.</p>
+<div class="card"><div class="label">Session status</div><div class="balance" style="font-size:29px">Preview only</div><div class="progress"><span id="progress"></span></div><p id="timer">No active session</p><button onclick="demoSession()">Start Demo Preview</button> <button class="secondary" onclick="resetSession()">Reset</button></div>
+<div class="notice">This button only runs a local visual demonstration. It does not mine, create, or credit DHAN tokens.</div>
+</section>
+<section id="wallet" class="screen hidden">
+<h1>Wallet</h1><p>Planned wallet interface preview.</p>
+<div class="card"><div class="label">Available balance</div><div class="balance">0.00 DHAN</div><p>Wallet connection and blockchain transactions are not available.</p></div>
+<div class="notice">Never share a recovery phrase or private key with anyone. This preview does not ask for wallet secrets.</div>
+</section>
+<section id="community" class="screen hidden">
+<h1>Community</h1><p>Planned place for project updates and community participation.</p>
+<div class="card"><h2>Community updates</h2><p>Community features are under design. No accounts, chat, referrals or rewards are active in this preview.</p></div>
+</section>
+<section id="browser" class="screen hidden">
+<h1>Browser</h1><p>Planned ecosystem directory.</p>
+<div class="card"><h2>DHAN Ecosystem</h2><p>Useful services and community projects may be listed here after review.</p><span class="pill">COMING LATER</span></div>
+</section>
+<div class="notice">Important: DHAN TOKEN is an early concept. This page is a static interface preview, not an operational app. No live mining, KYC, referral rewards, wallet, payments, or blockchain integration is provided.</div>
+</div>
+<nav class="tabs" aria-label="App preview navigation">
+<button class="tab active" data-tab="home" onclick="show('home')"><span class="ico">⌂</span>Home</button>
+<button class="tab" data-tab="mining" onclick="show('mining')"><span class="ico">✦</span>Mining</button>
+<button class="tab" data-tab="wallet" onclick="show('wallet')"><span class="ico">◈</span>Wallet</button>
+<button class="tab" data-tab="community" onclick="show('community')"><span class="ico">◎</span>Community</button>
+<button class="tab" data-tab="browser" onclick="show('browser')"><span class="ico">▣</span>Browser</button>
+</nav>
+<script>
+let demoSeconds=0, demoInterval=null;
+function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));window.scrollTo(0,0)}
+function demoSession(){if(demoInterval)return;document.getElementById('timer').textContent='Demo running: 00:00';demoInterval=setInterval(()=>{demoSeconds++;document.getElementById('timer').textContent='Demo running: '+String(Math.floor(demoSeconds/60)).padStart(2,'0')+':'+String(demoSeconds%60).padStart(2,'0');document.getElementById('progress').style.width=(demoSeconds%60/60*100)+'%'},1000)}
+function resetSession(){clearInterval(demoInterval);demoInterval=null;demoSeconds=0;document.getElementById('timer').textContent='No active session';document.getElementById('progress').style.width='0%'}
+</script>
+</body>
+</html>
