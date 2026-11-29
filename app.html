@@ -283,6 +283,53 @@ body.menu-open .drawer-backdrop{display:block}
   letter-spacing:1.5px;
   margin:18px 8px 8px;
 }
+
+/* JOIN OUR COMMUNITY */
+.social-row{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 2px 10px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) #222;
+  -webkit-overflow-scrolling:touch;
+}
+.social-item{
+  flex:0 0 48px;
+  display:grid;
+  justify-items:center;
+  gap:6px;
+  color:#d8d1c4;
+  font-size:9px;
+  text-decoration:none;
+}
+.social-icon{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#1b1b1b;
+  color:var(--light);
+  font-size:19px;
+  font-weight:800;
+}
+.social-icon.youtube{color:#ff4545}
+.social-icon.facebook{color:#6da5ff}
+.social-icon.instagram{color:#f08ac4}
+.social-icon.linkedin{color:#79b9e9;font-size:15px}
+.social-icon.telegram{color:#70c9ee}
+.social-icon.discord{color:#a99cff}
+.social-icon.x-brand{color:#fff}
+.social-icon.reddit{color:#ff805d}
+.social-note{
+  margin:0 8px;
+  color:#81796b;
+  font-size:9px;
+  line-height:1.45;
+}
+
 .toast{
   position:fixed;
   z-index:20;
@@ -445,6 +492,56 @@ body.menu-open .drawer-backdrop{display:block}
   <a href="organization.html">Organization</a>
   <a href="faq.html">FAQ</a>
   <a href="policy.html">Policy</a>
+
+  <div class="group-label">JOIN OUR COMMUNITY</div>
+
+  <div class="social-row" aria-label="DHAN TOKEN social platforms">
+
+    <span class="social-item" aria-label="YouTube link coming soon">
+      <span class="social-icon youtube">▶</span>
+      <span>YouTube</span>
+    </span>
+
+    <span class="social-item" aria-label="Facebook link coming soon">
+      <span class="social-icon facebook">f</span>
+      <span>Facebook</span>
+    </span>
+
+    <span class="social-item" aria-label="Instagram link coming soon">
+      <span class="social-icon instagram">◎</span>
+      <span>Instagram</span>
+    </span>
+
+    <span class="social-item" aria-label="LinkedIn link coming soon">
+      <span class="social-icon linkedin">in</span>
+      <span>LinkedIn</span>
+    </span>
+
+    <span class="social-item" aria-label="Telegram link coming soon">
+      <span class="social-icon telegram">➤</span>
+      <span>Telegram</span>
+    </span>
+
+    <span class="social-item" aria-label="Discord link coming soon">
+      <span class="social-icon discord">◈</span>
+      <span>Discord</span>
+    </span>
+
+    <span class="social-item" aria-label="X link coming soon">
+      <span class="social-icon x-brand">𝕏</span>
+      <span>X</span>
+    </span>
+
+    <span class="social-item" aria-label="Reddit link coming soon">
+      <span class="social-icon reddit">●</span>
+      <span>Reddit</span>
+    </span>
+
+  </div>
+
+  <p class="social-note">
+    Official social links will be added here soon.
+  </p>
 </aside>
 
 <nav class="bottom-nav" aria-label="Bottom navigation">
