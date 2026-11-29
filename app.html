@@ -284,8 +284,8 @@ body.menu-open .drawer-backdrop{display:block}
   margin:18px 8px 8px;
 }
 
-/* ABOUT DHAN SUBMENU */
-.about-toggle{
+/* MINING AND ABOUT SUBMENUS */
+.menu-toggle{
   width:100%;
   display:flex;
   justify-content:space-between;
@@ -299,28 +299,28 @@ body.menu-open .drawer-backdrop{display:block}
   text-align:left;
   font-size:13px;
 }
-.about-chevron{
+.menu-chevron{
   color:var(--light);
   font-size:18px;
   transition:transform .2s ease;
 }
-.about-toggle[aria-expanded="true"] .about-chevron{
+.menu-toggle[aria-expanded="true"] .menu-chevron{
   transform:rotate(180deg);
 }
-.about-submenu{
+.menu-submenu{
   margin:5px 0 10px 10px;
   padding-left:9px;
   border-left:1px solid var(--line);
 }
-.about-submenu[hidden]{display:none}
-.about-submenu a{
+.menu-submenu[hidden]{display:none}
+.menu-submenu a{
   padding:12px 10px;
   margin:4px 0;
   background:#191919;
   color:#e7e0d2;
   font-size:12px;
 }
-.about-submenu a span{
+.menu-submenu a span{
   color:var(--gold);
   margin-right:8px;
 }
@@ -519,7 +519,27 @@ body.menu-open .drawer-backdrop{display:block}
 
   <div class="group-label">APP</div>
   <a href="#home" data-page="Home">⌂ &nbsp; Home</a>
-  <a href="#mining" data-page="Mining">◷ &nbsp; Mining</a>
+
+  <!-- MINING MENU: SIX OPTIONS -->
+  <button
+    class="menu-toggle"
+    id="miningToggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="miningSubmenu">
+    <span>◷ &nbsp; Mining</span>
+    <span class="menu-chevron">⌄</span>
+  </button>
+
+  <div class="menu-submenu" id="miningSubmenu" hidden>
+    <a href="#balance-dashboard" data-mining-feature="Balance Dashboard"><span>01</span> Balance Dashboard</a>
+    <a href="#mining-rate" data-mining-feature="Mining Rate"><span>02</span> Mining Rate</a>
+    <a href="#referral-team" data-mining-feature="Referral Team"><span>03</span> Referral Team</a>
+    <a href="#security-circle" data-mining-feature="Security Circle"><span>04</span> Security Circle</a>
+    <a href="#mainnet-checklist" data-mining-feature="Mainnet Checklist"><span>05</span> Mainnet Checklist</a>
+    <a href="#roles" data-mining-feature="Roles"><span>06</span> Roles</a>
+  </div>
+
   <a href="#wallet" data-page="Wallet">▣ &nbsp; Wallet</a>
   <a href="#community" data-page="Community">◎ &nbsp; Community</a>
   <a href="#browser" data-page="Browser">⌕ &nbsp; Browser</a>
@@ -528,16 +548,16 @@ body.menu-open .drawer-backdrop{display:block}
   <div class="group-label">ABOUT DHAN</div>
 
   <button
-    class="about-toggle"
+    class="menu-toggle"
     id="aboutToggle"
     type="button"
     aria-expanded="false"
     aria-controls="aboutSubmenu">
     <span>About DHAN</span>
-    <span class="about-chevron">⌄</span>
+    <span class="menu-chevron">⌄</span>
   </button>
 
-  <div class="about-submenu" id="aboutSubmenu" hidden>
+  <div class="menu-submenu" id="aboutSubmenu" hidden>
     <a href="whitepaper.html"><span>01</span> Whitepaper</a>
     <a href="index.html"><span>02</span> Website</a>
     <a href="faq.html"><span>03</span> FAQ</a>
@@ -650,16 +670,36 @@ document.querySelectorAll('.action').forEach(button=>{
   });
 });
 
-/* ABOUT DHAN OPEN / CLOSE */
-const aboutToggle = document.getElementById('aboutToggle');
-const aboutSubmenu = document.getElementById('aboutSubmenu');
+/* REUSABLE SUBMENU OPEN / CLOSE */
+function setupSubmenu(toggleId,submenuId){
+  const toggle = document.getElementById(toggleId);
+  const submenu = document.getElementById(submenuId);
 
-aboutToggle.addEventListener('click',()=>{
-  const isExpanded =
-    aboutToggle.getAttribute('aria-expanded') === 'true';
+  toggle.addEventListener('click',()=>{
+    const isExpanded =
+      toggle.getAttribute('aria-expanded') === 'true';
 
-  aboutToggle.setAttribute('aria-expanded',String(!isExpanded));
-  aboutSubmenu.hidden = isExpanded;
+    toggle.setAttribute('aria-expanded',String(!isExpanded));
+    submenu.hidden = isExpanded;
+  });
+}
+
+/* MINING AND ABOUT DHAN SUBMENUS */
+setupSubmenu('miningToggle','miningSubmenu');
+setupSubmenu('aboutToggle','aboutSubmenu');
+
+/* MINING SUBMENU ITEMS */
+document.querySelectorAll('[data-mining-feature]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+
+    const feature = link.dataset.miningFeature;
+    closeMenu();
+
+    showMessage(
+      feature + ' is currently a demo preview. This feature is not active yet.'
+    );
+  });
 });
 
 /* BOTTOM AND APP MENU */
