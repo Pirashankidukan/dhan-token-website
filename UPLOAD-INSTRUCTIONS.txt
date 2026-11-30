@@ -1,0 +1,11 @@
+DHAN TOKEN - ABOUT PAGE FOUNDER PHOTO UPDATE
+
+Upload BOTH files to the root of your existing GitHub Pages repository:
+1. about.html
+2. founder-photo.jpg
+
+Keep the existing index.html, logo, and all other website files unchanged.
+The photo filename must remain exactly: founder-photo.jpg
+After committing both files, open:
+https://pirashankidukan.github.io/dhan-token-website/about.html
+If the old page remains visible, refresh the page or clear the browser cache.
