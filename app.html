@@ -71,8 +71,7 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 .menu-toggle .chev{color:var(--gold);font-size:12px}
 .social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 14px}
 .social-link{display:grid;place-items:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px}
-.social-link img{width:21px;height:21px;object-fit:contain}
-.social-link span{font-size:10px}
+.social-link b{font-size:18px}
 .toast{display:none;position:fixed;z-index:20;top:78px;left:14px;right:14px;max-width:580px;margin:auto;background:#211b10;border:1px solid var(--line);padding:11px;border-radius:12px;color:var(--gold2);box-shadow:0 8px 25px #0008}
 .toast.show{display:block}
 .profile-card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}
@@ -126,16 +125,6 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <button class="drawerlink" onclick="show('community');toggleMenu()">◎ &nbsp; Community</button>
     <button class="drawerlink" onclick="show('browser');toggleMenu()">▣ &nbsp; Ecosystem Browser</button>
 
-    <div class="drawerlabel">DHAN ECOSYSTEM</div>
-    <button class="drawerlink menu-toggle" onclick="toggleSubmenu('ecosystemMenu')"><span>DHAN ECOSYSTEM</span><span class="chev">▼</span></button>
-    <div class="submenu" id="ecosystemMenu">
-      <button class="drawerlink" onclick="show('dhanBrowser');toggleMenu()">🌐 &nbsp; Dhan Browser</button>
-      <button class="drawerlink" onclick="show('dhanApps');toggleMenu()">📱 &nbsp; Dhan Apps</button>
-      <button class="drawerlink" onclick="show('dhanUtilities');toggleMenu()">🛠️ &nbsp; Dhan Utilities</button>
-      <button class="drawerlink" onclick="show('dhanNode');toggleMenu()">🔗 &nbsp; Dhan Node</button>
-      <button class="drawerlink" onclick="show('dhanChat');toggleMenu()">💬 &nbsp; Dhan Chat</button>
-    </div>
-
     <div class="drawerlabel">ABOUT DHAN</div>
     <button class="drawerlink menu-toggle" onclick="toggleSubmenu('aboutMenu')"><span>ABOUT DHAN</span><span class="chev">▼</span></button>
     <div class="submenu" id="aboutMenu">
@@ -149,92 +138,18 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <a class="drawerlink" href="index.html#principles">Principles</a>
     <a class="drawerlink" href="index.html#roadmap">Roadmap</a>
 
-    <div class="drawerlabel">JOIN OUR COMMUNITY</div>
-    
-
-<div class="social-row">
-
-  <!-- YouTube -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="YouTube logo">
-      <rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0033"/>
-      <path d="M10 8.5L16 12L10 15.5Z" fill="#FFFFFF"/>
-    </svg>
-    <span>YouTube</span>
-  </a>
-
-  <!-- Facebook -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Facebook logo">
-      <rect x="1" y="1" width="22" height="22" rx="4" fill="#1877F2"/>
-      <path fill="#FFFFFF" d="M14.2 22V13h3l.45-3.5H14.2V7.3c0-1 .3-1.7 1.75-1.7h1.85V2.45c-.32-.04-1.4-.15-2.65-.15-2.65 0-4.45 1.62-4.45 4.6v2.6H7.7V13h3v9z"/>
-    </svg>
-    <span>Facebook</span>
-  </a>
-
-  <!-- Instagram -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Instagram logo">
-      <defs>
-        <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#FFDC80"/>
-          <stop offset="50%" stop-color="#E1306C"/>
-          <stop offset="100%" stop-color="#833AB4"/>
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
-      <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-      <circle cx="12" cy="12" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
-      <circle cx="17.2" cy="6.9" r="1.1" fill="#FFFFFF"/>
-    </svg>
-    <span>Instagram</span>
-  </a>
-
-  <!-- LinkedIn -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="LinkedIn logo">
-      <rect x="1" y="1" width="22" height="22" rx="3" fill="#0A66C2"/>
-      <path fill="#FFFFFF" d="M6.2 9.1h2.5v8H6.2zm1.25-3.8a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9M10.1 9.1h2.4v1.1h.04c.34-.65 1.16-1.34 2.38-1.34 2.55 0 3.02 1.68 3.02 3.87v4.37h-2.5v-3.87c0-.92-.02-2.1-1.28-2.1-1.28 0-1.48 1-1.48 2.03v3.94h-2.5z"/>
-    </svg>
-    <span>LinkedIn</span>
-  </a>
-
-  <!-- Telegram -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Telegram logo">
-      <circle cx="12" cy="12" r="11" fill="#26A5E4"/>
-      <path fill="#FFFFFF" d="M5 11.5L18.7 6.2c.65-.24 1.2.16 1 1.05l-2.3 10.9c-.17.78-.65.97-1.32.6l-3.8-2.8-1.84 1.78c-.2.2-.37.37-.76.37l.27-3.87 7.05-6.37c.31-.27-.07-.42-.48-.15l-8.7 5.48-3.75-1.17c-.81-.25-.83-.81.93-1.5z"/>
-    </svg>
-    <span>Telegram</span>
-  </a>
-
-  <!-- Discord -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'Discord')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Discord logo">
-      <rect x="1" y="1" width="22" height="22" rx="6" fill="#5865F2"/>
-      <path fill="#FFFFFF" d="M17.8 6.6a16 16 0 0 0-3.9-1.2l-.5 1a14 14 0 0 0-2.8 0l-.5-1a16 16 0 0 0-3.9 1.2C3.7 10.2 3 13.7 3.3 17.2a16 16 0 0 0 4.8 2.4l1-1.6-1.5-.7.4-.3c2.9 1.3 6 1.3 8.9 0l.4.3-1.5.7 1 1.6a16 16 0 0 0 4.8-2.4c.4-4.1-.7-7.5-3.8-10.6ZM9.3 14.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm5.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/>
-    </svg>
-    <span>Discord</span>
-  </a>
-
-  <!-- X -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'X')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="X logo">
-      <rect x="1" y="1" width="22" height="22" rx="5" fill="#000000"/>
-      <path fill="#FFFFFF" d="M5 4h4.2l3.6 4.8L17 4h2l-5.3 6.2L20 20h-4.2l-4-5.4L7 20H5l5.7-6.8z"/>
-    </svg>
-    <span>X</span>
-  </a>
-
-  <!-- Reddit -->
-  <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')">
-    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Reddit logo">
-      <circle cx="12" cy="12" r="11" fill="#FF4500"/>
-      <path fill="#FFFFFF" d="M19.3 12a1.7 1.7 0 0 0-2.9-1.2 10 10 0 0 0-3.8-1.1l.7-3.2 2.2.5a1.5 1.5 0 1 0 .2-1.1l-2.9-.7a.6.6 0 0 0-.7.5l-.9 4a10 10 0 0 0-3.7 1.1 1.7 1.7 0 1 0-1.9 2.8 3.4 3.4 0 0 0-.1.8c0 2.5 3.1 4.5 6.9 4.5s6.9-2 6.9-4.5a3.4 3.4 0 0 0-.1-.8 1.7 1.7 0 0 0 1.1-1.6ZM9 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5.7 2.5a4.5 4.5 0 0 1-5.4 0 .4.4 0 0 1 .5-.7 3.7 3.7 0 0 0 4.4 0 .4.4 0 0 1 .5.7Zm.3-2.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
-    </svg>
-    <span>Reddit</span>
-  </a>
-
+    <div class="drawerlabel">COMMUNICATION</div>
+    <div class="social-row">
+      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><b>▶</b>YouTube</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><b>f</b>Facebook</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><b>◎</b>Instagram</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><b>in</b>LinkedIn</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><b>➤</b>Telegram</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><b>◉</b>Discord</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><b>𝕏</b>X</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><b>●</b>Reddit</a>
+    </div>
+  </aside>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -286,12 +201,6 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
   <section id="community" class="screen hidden"><h1 class="page-title">COMMUNITY</h1><div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active in this preview.</p></div></section>
   <section id="browser" class="screen hidden"><h1 class="page-title">ECOSYSTEM BROWSER</h1><div class="card"><h2>DHAN Ecosystem</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects. External links can be added after review.</p><span class="tag">COMING LATER</span></div></section>
 
-  <section id="dhanBrowser" class="screen hidden"><h1 class="page-title">DHAN BROWSER</h1><div class="card"><h2>Web Browsing Ecosystem</h2><p class="muted">A planned browser experience for discovering websites and digital services within the DHAN Ecosystem.</p><span class="tag">COMING SOON</span></div></section>
-  <section id="dhanApps" class="screen hidden"><h1 class="page-title">DHAN APPS</h1><div class="card"><h2>Applications and Services</h2><p class="muted">A planned home for DHAN ecosystem applications and useful digital services.</p><span class="tag">COMING SOON</span></div></section>
-  <section id="dhanUtilities" class="screen hidden"><h1 class="page-title">DHAN UTILITIES</h1><div class="card"><h2>Useful Digital Tools</h2><p class="muted">A collection of planned digital tools and utilities for the DHAN community.</p><span class="tag">COMING SOON</span></div></section>
-  <section id="dhanNode" class="screen hidden"><h1 class="page-title">DHAN NODE</h1><div class="card"><h2>Network and Node Ecosystem</h2><p class="muted">Information and services for the planned DHAN network and node ecosystem.</p><span class="tag">COMING SOON</span></div></section>
-  <section id="dhanChat" class="screen hidden"><h1 class="page-title">DHAN CHAT</h1><div class="card"><h2>Community Communication</h2><p class="muted">A planned communication space for members of the DHAN community.</p><span class="tag">COMING SOON</span></div></section>
-
   <!-- PROFILE -->
   <section id="profile" class="screen hidden">
     <h1 class="page-title">PROFILE</h1>
@@ -319,57 +228,4 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
         <div class="profile-item"><div>Password<small>Update your password</small></div><button class="profile-action" onclick="profileAction('Password update')">UPDATE</button></div>
         <div class="profile-item"><div>Hide Real Name</div><input class="profile-switch" type="checkbox" aria-label="Hide real name"></div>
         <div class="profile-item"><div>Hide Balance</div><input class="profile-switch" type="checkbox" aria-label="Hide balance"></div>
-        <div class="profile-item"><div>Push Notification</div><input class="profile-switch" type="checkbox" checked aria-label="Push notification"></div>
-        <div class="profile-item"><div>Ads</div><input class="profile-switch" type="checkbox" checked aria-label="Ads"></div>
-      </div>
-
-      <div class="profile-section">
-        <div class="profile-heading">4. ACCOUNT VERIFICATION</div>
-        <div class="profile-item"><div>Phone Number<small>Change phone number</small></div><button class="profile-action" onclick="profileAction('Phone number change')">CHANGE</button></div>
-        <div class="profile-item"><div>Facebook Verification</div><button class="profile-action" onclick="profileAction('Facebook verification')">VERIFY</button></div>
-        <div class="profile-item"><div>Email Address<small>Update email address</small></div><button class="profile-action" onclick="profileAction('Email update')">UPDATE</button></div>
-        <div class="profile-item"><div>Passkey</div><button class="profile-action" onclick="profileAction('Passkey setup')">SET UP</button></div>
-        <div class="profile-item"><div>Identity Verification<small>KYC verification</small></div><button class="profile-action" onclick="profileAction('Identity verification (KYC)')">VERIFY</button></div>
-      </div>
-
-      <div class="profile-section">
-        <div class="profile-heading">5. SECURITY</div>
-        <div class="profile-item"><div>Self-Report This Account as Fake<small>Report if this account is a duplicate or fake one.</small></div><button class="profile-action" onclick="profileAction('Fake account report')">REPORT</button></div>
-        <div class="profile-item"><div>Report Compromised Account<small>Report if you accidentally shared your password or noticed suspicious activity on your account.</small></div><button class="profile-action" onclick="profileAction('Compromised account report')">REPORT</button></div>
-        <div class="profile-item"><div class="danger">Account Deletion<small>Tap here to delete your account.</small></div><button class="profile-action danger" onclick="confirmDemoDeletion()">DELETE</button></div>
-      </div>
-      <div class="notice">Profile actions are interface previews. Secure account services and backend integration are required before they can change account data.</div>
-    </div>
-  </section>
-</main>
-
-<nav class="tabs" aria-label="App preview navigation">
-  <button class="tab active" data-tab="home" onclick="show('home')"><span class="ico">⌂</span>Home</button>
-  <button class="tab" data-tab="mining" onclick="show('mining')"><span class="ico">✦</span>Mining</button>
-  <button class="tab" data-tab="wallet" onclick="show('wallet')"><span class="ico">◈</span>Wallet</button>
-  <button class="tab" data-tab="community" onclick="show('community')"><span class="ico">◎</span>Community</button>
-  <button class="tab" data-tab="browser" onclick="show('browser')"><span class="ico">▣</span>Browser</button>
-</nav>
-
-<script>
-
-/* DHAN TOKEN HOME SCREEN INITIAL FIX */
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.screen').forEach(function (screen) {
-    screen.classList.add('hidden');
-  });
-
-  const homeScreen = document.getElementById('home');
-
-  if (homeScreen) {
-    homeScreen.classList.remove('hidden');
-  }
-
-  document.querySelectorAll('.tab').forEach(function (tab) {
-    tab.classList.toggle('active', tab.dataset.tab === 'home');
-  });
-});
-
-</script>
-</body>
-</html>
+        <div class="profile-item"><div>Push Notification</div><input class="profile-switch" type="checkbox" checked aria-label=
