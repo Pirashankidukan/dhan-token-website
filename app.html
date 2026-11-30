@@ -71,7 +71,8 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 .menu-toggle .chev{color:var(--gold);font-size:12px}
 .social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 14px}
 .social-link{display:grid;place-items:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px}
-.social-link b{font-size:18px}
+.social-link img{width:21px;height:21px;object-fit:contain}
+.social-link span{font-size:10px}
 .toast{display:none;position:fixed;z-index:20;top:78px;left:14px;right:14px;max-width:580px;margin:auto;background:#211b10;border:1px solid var(--line);padding:11px;border-radius:12px;color:var(--gold2);box-shadow:0 8px 25px #0008}
 .toast.show{display:block}
 .profile-card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}
@@ -125,6 +126,16 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <button class="drawerlink" onclick="show('community');toggleMenu()">◎ &nbsp; Community</button>
     <button class="drawerlink" onclick="show('browser');toggleMenu()">▣ &nbsp; Ecosystem Browser</button>
 
+    <div class="drawerlabel">DHAN ECOSYSTEM</div>
+    <button class="drawerlink menu-toggle" onclick="toggleSubmenu('ecosystemMenu')"><span>DHAN ECOSYSTEM</span><span class="chev">▼</span></button>
+    <div class="submenu" id="ecosystemMenu">
+      <button class="drawerlink" onclick="show('dhanBrowser');toggleMenu()">🌐 &nbsp; Dhan Browser</button>
+      <button class="drawerlink" onclick="show('dhanApps');toggleMenu()">📱 &nbsp; Dhan Apps</button>
+      <button class="drawerlink" onclick="show('dhanUtilities');toggleMenu()">🛠️ &nbsp; Dhan Utilities</button>
+      <button class="drawerlink" onclick="show('dhanNode');toggleMenu()">🔗 &nbsp; Dhan Node</button>
+      <button class="drawerlink" onclick="show('dhanChat');toggleMenu()">💬 &nbsp; Dhan Chat</button>
+    </div>
+
     <div class="drawerlabel">ABOUT DHAN</div>
     <button class="drawerlink menu-toggle" onclick="toggleSubmenu('aboutMenu')"><span>ABOUT DHAN</span><span class="chev">▼</span></button>
     <div class="submenu" id="aboutMenu">
@@ -140,14 +151,14 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 
     <div class="drawerlabel">COMMUNICATION</div>
     <div class="social-row">
-      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><b>▶</b>YouTube</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><b>f</b>Facebook</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><b>◎</b>Instagram</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><b>in</b>LinkedIn</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><b>➤</b>Telegram</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><b>◉</b>Discord</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><b>𝕏</b>X</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><b>●</b>Reddit</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><img src="https://cdn.simpleicons.org/youtube/DFB75C" alt="YouTube"><span>YouTube</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><img src="https://cdn.simpleicons.org/facebook/DFB75C" alt="Facebook"><span>Facebook</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><img src="https://cdn.simpleicons.org/instagram/DFB75C" alt="Instagram"><span>Instagram</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><img src="https://cdn.simpleicons.org/linkedin/DFB75C" alt="LinkedIn"><span>LinkedIn</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><img src="https://cdn.simpleicons.org/telegram/DFB75C" alt="Telegram"><span>Telegram</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><img src="https://cdn.simpleicons.org/discord/DFB75C" alt="Discord"><span>Discord</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><img src="https://cdn.simpleicons.org/x/DFB75C" alt="X"><span>X</span></a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><img src="https://cdn.simpleicons.org/reddit/DFB75C" alt="Reddit"><span>Reddit</span></a>
     </div>
   </aside>
 </div>
@@ -200,6 +211,12 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
   <section id="wallet" class="screen hidden"><h1 class="page-title">WALLET</h1><div class="card"><div class="label">Demo available balance</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Wallet connection and blockchain transactions are not available.</p></div><div class="notice">Never share a recovery phrase or private key with anyone. This preview does not ask for wallet secrets.</div></section>
   <section id="community" class="screen hidden"><h1 class="page-title">COMMUNITY</h1><div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active in this preview.</p></div></section>
   <section id="browser" class="screen hidden"><h1 class="page-title">ECOSYSTEM BROWSER</h1><div class="card"><h2>DHAN Ecosystem</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects. External links can be added after review.</p><span class="tag">COMING LATER</span></div></section>
+
+  <section id="dhanBrowser" class="screen hidden"><h1 class="page-title">DHAN BROWSER</h1><div class="card"><h2>Web Browsing Ecosystem</h2><p class="muted">A planned browser experience for discovering websites and digital services within the DHAN Ecosystem.</p><span class="tag">COMING SOON</span></div></section>
+  <section id="dhanApps" class="screen hidden"><h1 class="page-title">DHAN APPS</h1><div class="card"><h2>Applications and Services</h2><p class="muted">A planned home for DHAN ecosystem applications and useful digital services.</p><span class="tag">COMING SOON</span></div></section>
+  <section id="dhanUtilities" class="screen hidden"><h1 class="page-title">DHAN UTILITIES</h1><div class="card"><h2>Useful Digital Tools</h2><p class="muted">A collection of planned digital tools and utilities for the DHAN community.</p><span class="tag">COMING SOON</span></div></section>
+  <section id="dhanNode" class="screen hidden"><h1 class="page-title">DHAN NODE</h1><div class="card"><h2>Network and Node Ecosystem</h2><p class="muted">Information and services for the planned DHAN network and node ecosystem.</p><span class="tag">COMING SOON</span></div></section>
+  <section id="dhanChat" class="screen hidden"><h1 class="page-title">DHAN CHAT</h1><div class="card"><h2>Community Communication</h2><p class="muted">A planned communication space for members of the DHAN community.</p><span class="tag">COMING SOON</span></div></section>
 
   <!-- PROFILE -->
   <section id="profile" class="screen hidden">
