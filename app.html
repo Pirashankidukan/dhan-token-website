@@ -150,23 +150,91 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <a class="drawerlink" href="index.html#roadmap">Roadmap</a>
 
     <div class="drawerlabel">JOIN OUR COMMUNITY</div>
-    <div class="social-row">
-      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><img src="https://cdn.simpleicons.org/youtube/DFB75C" alt="YouTube"><span>YouTube</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><img src="https://cdn.simpleicons.org/facebook/DFB75C" alt="Facebook"><span>Facebook</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><img src="https://cdn.simpleicons.org/instagram/DFB75C" alt="Instagram"><span>Instagram</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')">
-  <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="LinkedIn logo">
-    <rect x="1" y="1" width="22" height="22" rx="3" fill="#0A66C2"/>
-    <path fill="#fff" d="M6.2 9.1h2.5v8H6.2zm1.25-3.8a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9M10.1 9.1h2.4v1.1h.04c.34-.65 1.16-1.34 2.38-1.34 2.55 0 3.02 1.68 3.02 3.87v4.37h-2.5v-3.87c0-.92-.02-2.1-1.28-2.1-1.28 0-1.48 1-1.48 2.03v3.94h-2.5z"/>
-  </svg>
-  <span>LinkedIn</span>
-</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><img src="https://cdn.simpleicons.org/telegram/DFB75C" alt="Telegram"><span>Telegram</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><img src="https://cdn.simpleicons.org/discord/DFB75C" alt="Discord"><span>Discord</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><img src="https://cdn.simpleicons.org/x/DFB75C" alt="X"><span>X</span></a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><img src="https://cdn.simpleicons.org/reddit/DFB75C" alt="Reddit"><span>Reddit</span></a>
-    </div>
-  </aside>
+    
+
+<div class="social-row">
+
+  <!-- YouTube -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="YouTube logo">
+      <rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0033"/>
+      <path d="M10 8.5L16 12L10 15.5Z" fill="#FFFFFF"/>
+    </svg>
+    <span>YouTube</span>
+  </a>
+
+  <!-- Facebook -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Facebook logo">
+      <rect x="1" y="1" width="22" height="22" rx="4" fill="#1877F2"/>
+      <path fill="#FFFFFF" d="M14.2 22V13h3l.45-3.5H14.2V7.3c0-1 .3-1.7 1.75-1.7h1.85V2.45c-.32-.04-1.4-.15-2.65-.15-2.65 0-4.45 1.62-4.45 4.6v2.6H7.7V13h3v9z"/>
+    </svg>
+    <span>Facebook</span>
+  </a>
+
+  <!-- Instagram -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Instagram logo">
+      <defs>
+        <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFDC80"/>
+          <stop offset="50%" stop-color="#E1306C"/>
+          <stop offset="100%" stop-color="#833AB4"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+      <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="17.2" cy="6.9" r="1.1" fill="#FFFFFF"/>
+    </svg>
+    <span>Instagram</span>
+  </a>
+
+  <!-- LinkedIn -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="LinkedIn logo">
+      <rect x="1" y="1" width="22" height="22" rx="3" fill="#0A66C2"/>
+      <path fill="#FFFFFF" d="M6.2 9.1h2.5v8H6.2zm1.25-3.8a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9M10.1 9.1h2.4v1.1h.04c.34-.65 1.16-1.34 2.38-1.34 2.55 0 3.02 1.68 3.02 3.87v4.37h-2.5v-3.87c0-.92-.02-2.1-1.28-2.1-1.28 0-1.48 1-1.48 2.03v3.94h-2.5z"/>
+    </svg>
+    <span>LinkedIn</span>
+  </a>
+
+  <!-- Telegram -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Telegram logo">
+      <circle cx="12" cy="12" r="11" fill="#26A5E4"/>
+      <path fill="#FFFFFF" d="M5 11.5L18.7 6.2c.65-.24 1.2.16 1 1.05l-2.3 10.9c-.17.78-.65.97-1.32.6l-3.8-2.8-1.84 1.78c-.2.2-.37.37-.76.37l.27-3.87 7.05-6.37c.31-.27-.07-.42-.48-.15l-8.7 5.48-3.75-1.17c-.81-.25-.83-.81.93-1.5z"/>
+    </svg>
+    <span>Telegram</span>
+  </a>
+
+  <!-- Discord -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'Discord')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Discord logo">
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="#5865F2"/>
+      <path fill="#FFFFFF" d="M17.8 6.6a16 16 0 0 0-3.9-1.2l-.5 1a14 14 0 0 0-2.8 0l-.5-1a16 16 0 0 0-3.9 1.2C3.7 10.2 3 13.7 3.3 17.2a16 16 0 0 0 4.8 2.4l1-1.6-1.5-.7.4-.3c2.9 1.3 6 1.3 8.9 0l.4.3-1.5.7 1 1.6a16 16 0 0 0 4.8-2.4c.4-4.1-.7-7.5-3.8-10.6ZM9.3 14.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm5.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/>
+    </svg>
+    <span>Discord</span>
+  </a>
+
+  <!-- X -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'X')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="X logo">
+      <rect x="1" y="1" width="22" height="22" rx="5" fill="#000000"/>
+      <path fill="#FFFFFF" d="M5 4h4.2l3.6 4.8L17 4h2l-5.3 6.2L20 20h-4.2l-4-5.4L7 20H5l5.7-6.8z"/>
+    </svg>
+    <span>X</span>
+  </a>
+
+  <!-- Reddit -->
+  <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')">
+    <svg viewBox="0 0 24 24" width="21" height="21" role="img" aria-label="Reddit logo">
+      <circle cx="12" cy="12" r="11" fill="#FF4500"/>
+      <path fill="#FFFFFF" d="M19.3 12a1.7 1.7 0 0 0-2.9-1.2 10 10 0 0 0-3.8-1.1l.7-3.2 2.2.5a1.5 1.5 0 1 0 .2-1.1l-2.9-.7a.6.6 0 0 0-.7.5l-.9 4a10 10 0 0 0-3.7 1.1 1.7 1.7 0 1 0-1.9 2.8 3.4 3.4 0 0 0-.1.8c0 2.5 3.1 4.5 6.9 4.5s6.9-2 6.9-4.5a3.4 3.4 0 0 0-.1-.8 1.7 1.7 0 0 0 1.1-1.6ZM9 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5.7 2.5a4.5 4.5 0 0 1-5.4 0 .4.4 0 0 1 .5-.7 3.7 3.7 0 0 0 4.4 0 .4.4 0 0 1 .5.7Zm.3-2.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+    </svg>
+    <span>Reddit</span>
+  </a>
+
 </div>
 
 <div class="toast" id="toast" role="status"></div>
