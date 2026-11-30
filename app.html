@@ -352,30 +352,24 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 </nav>
 
 <script>
-let demoSeconds=0,demoInterval=null;
-function show(name){
-  document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
-  const target=document.getElementById(name);
-  if(target) target.classList.remove('hidden');
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name || (name==='balanceDashboard'||name==='miningRate'||name==='referralTeam'||name==='securityCircle'||name==='mainnetChecklist'||name==='roles')&&x.dataset.tab==='mining'));
-  window.scrollTo(0,0);
-}
-function toggleMenu(){document.getElementById('drawerback').classList.toggle('open')}
-function toggleSubmenu(id){document.getElementById(id).classList.toggle('open')}
-let toastTimer;
-function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-function demoSession(){
-  if(demoInterval)return;
-  document.getElementById('timer').textContent='Demo running: 00:00';
-  demoInterval=setInterval(()=>{demoSeconds++;document.getElementById('timer').textContent='Demo running: '+String(Math.floor(demoSeconds/60)).padStart(2,'0')+':'+String(demoSeconds%60).padStart(2,'0');document.getElementById('progress').style.width=(demoSeconds%60/60*100)+'%'},1000)
-}
-function resetSession(){clearInterval(demoInterval);demoInterval=null;demoSeconds=0;document.getElementById('timer').textContent='No active session';document.getElementById('progress').style.width='0%'}
-function openProfileDetails(){document.getElementById('profileHome').style.display='none';document.getElementById('profileDetails').style.display='block';window.scrollTo(0,0)}
-function closeProfileDetails(){document.getElementById('profileDetails').style.display='none';document.getElementById('profileHome').style.display='block';window.scrollTo(0,0)}
-async function copyText(value){try{await navigator.clipboard.writeText(value);notify('Copied successfully: '+value)}catch(e){notify('Copy is unavailable in this preview. Please copy manually: '+value)}}
-function profileAction(action){notify(action+' will work after secure backend integration.')}
-function confirmDemoDeletion(){if(confirm('This is only a demo. No account will be deleted. Continue?'))notify('Demo only. No account has been deleted.')}
-function socialPreview(event,name){event.preventDefault();notify(name+' official link will be connected later.')}
+
+/* DHAN TOKEN HOME SCREEN INITIAL FIX */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.screen').forEach(function (screen) {
+    screen.classList.add('hidden');
+  });
+
+  const homeScreen = document.getElementById('home');
+
+  if (homeScreen) {
+    homeScreen.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.classList.toggle('active', tab.dataset.tab === 'home');
+  });
+});
+
 </script>
 </body>
 </html>
