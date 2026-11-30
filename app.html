@@ -2,65 +2,289 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="DHAN TOKEN mobile app interface preview. Demo values only.">
 <title>DHAN TOKEN</title>
 <style>
-:root{--bg:#090909;--gold:#dfb75c;--gold2:#f3d58b;--text:#f8f2e6;--muted:#c2b9a8;--line:#51401f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#35270e,#11100d 38%,#090909 78%);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}button,a{font:inherit}button{cursor:pointer}
-.topbar{height:64px;position:sticky;top:0;z-index:5;background:#100e0bf2;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr 42px;align-items:center;padding:0 12px}.iconbtn{background:none;color:var(--gold2);border:0;font-size:26px}.topbalance{text-align:center;font-size:21px;font-weight:850}.topbalance small{font-size:12px;color:var(--gold)}
-.wrap{max-width:620px;margin:auto;padding:13px 14px 100px}.promo{margin:0 -14px 13px;padding:11px 16px;background:linear-gradient(100deg,#f4d18b,#d9a94c);color:#211707;display:flex;justify-content:space-between;font-weight:800}.promo button{border:0;border-radius:30px;padding:7px 14px;background:#211707;color:#f8d98e}
-.hero,.card,.profile-card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0005}.hero{background:radial-gradient(circle at 35% 35%,#4a3918,#1b170e 60%,#100e0b)}.brandline{display:flex;align-items:center;gap:9px}.brand-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:22px;background:#090909}.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold2)}.sub,.muted{color:var(--muted);font-size:12px}.hero h1{font-size:27px;margin:20px 0 6px}.hero p{font-size:13px;color:#d4c8b1}.goldbtn{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(135deg,#f4d58e,#c18e32);color:#211707;font-weight:850}.darkbtn{border:1px solid #80632c;border-radius:10px;padding:9px 12px;background:#17130b;color:var(--gold2);font-weight:750}.quick,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.quick button,.stat{background:#17140e;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 5px;font-weight:750}.quick span{display:block;font-size:20px;color:var(--gold2)}.grid{grid-template-columns:1fr 1fr}.stat strong{display:block;color:var(--gold2)}.stat span{font-size:10px;color:var(--muted)}h2,.page-title{color:var(--gold2)}h2{font-size:16px;margin:0 0 8px}.page-title{font-size:21px;margin:8px 0}.label{font-size:10px;color:var(--muted);letter-spacing:1px}.balance{font-size:27px;font-weight:900;color:var(--gold2);margin:5px 0}.notice{font-size:11px;border-left:3px solid var(--gold);padding:9px 10px;background:#19150c;color:#d8c99f;border-radius:0 10px 10px 0;margin-top:12px}
-.screen.hidden{display:none}.drawerback{display:none;position:fixed;inset:0;background:#000a;z-index:8}.drawerback.open{display:block}.drawer{position:absolute;top:0;bottom:0;left:0;width:min(86vw,340px);background:#100e0b;border-right:1px solid var(--line);padding:16px 14px;overflow-y:auto}.drawerhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.drawerlabel{font-size:10px;letter-spacing:1.5px;color:var(--gold);margin:15px 10px 5px}.drawerlink{display:block;width:100%;text-align:left;padding:11px 10px;margin:3px 0;border-radius:10px;text-decoration:none;color:var(--text);border:1px solid transparent;background:transparent;font-size:14px}.drawerlink:hover,.drawerlink:focus{background:#211b10;border-color:var(--line);color:var(--gold2)}.menu-toggle{display:flex;justify-content:space-between}.submenu{display:none;padding-left:12px;margin:2px 0 8px;border-left:1px solid #80632c}.submenu.open{display:block}.submenu .drawerlink{font-size:12px;padding:9px}.social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 14px}.social-link{display:grid;place-items:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px}.social-link b{font-size:18px}.toast{display:none;position:fixed;z-index:20;top:74px;left:14px;right:14px;max-width:580px;margin:auto;background:#211b10;border:1px solid var(--line);padding:11px;border-radius:12px;color:var(--gold2)}.toast.show{display:block}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0b0a08f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.tab{flex:1;max-width:112px;background:transparent;color:var(--muted);border:0;padding:7px 2px;font-size:10px;font-weight:700;border-radius:10px}.tab.active{color:var(--gold2);background:#211b10}.tab span{display:block;font-size:18px}
-.profile-row{display:flex;align-items:center;gap:12px}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#292216;border:2px solid var(--gold);color:var(--gold2);font-size:23px;font-weight:900}.profile-name{font-weight:900;color:var(--gold2)}.profile-section{background:#17140e;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.profile-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #38301f;font-size:12px}.profile-item:last-child{border:0}.profile-item small{display:block;color:var(--muted);font-size:10px}.profile-action{background:#211b10;border:1px solid #80632c;color:var(--gold2);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800}
-@media(max-width:360px){.hero h1{font-size:22px}.balance{font-size:23px}}
+:root{--bg:#090909;--panel:#17140e;--gold:#dfb75c;--gold2:#f3d58b;--text:#f8f2e6;--muted:#c2b9a8;--line:#51401f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#35270e 0,#11100d 34%,#090909 75%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,a,input{font:inherit}button{cursor:pointer}a{color:var(--gold2)}
+.topbar{height:70px;position:sticky;top:0;z-index:5;background:#100e0bf2;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr 42px;align-items:center;padding:0 12px;backdrop-filter:blur(12px)}
+.iconbtn{background:transparent;color:var(--gold2);border:0;font-size:26px;padding:6px}
+.topbalance{text-align:center;font-size:clamp(16px,4.5vw,23px);font-weight:850;color:#fff}
+.topbalance small{font-size:12px;color:var(--gold);font-weight:800}
+.wrap{max-width:620px;margin:auto;padding:13px 14px 105px}
+.promo{margin:0 -14px 13px;padding:11px 16px;background:linear-gradient(100deg,#f4d18b,#d9a94c);color:#211707;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+.promo button{border:0;border-radius:30px;padding:8px 15px;background:#211707;color:#f8d98e;font-weight:800}
+.hero{position:relative;overflow:hidden;border:1px solid #5d4924;border-radius:21px;padding:19px 10px 18px 17px;background:radial-gradient(circle at 35% 35%,#4a3918,#1b170e 60%,#100e0b);box-shadow:0 14px 35px #0008}
+.hero:after{content:"D";position:absolute;right:2px;top:65px;font-size:180px;line-height:1;font-weight:950;color:#dcb65a0d;pointer-events:none}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px;align-items:center;position:relative;z-index:1}
+.brandline{display:flex;align-items:center;gap:9px}
+.brand-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:22px;background:#090909}
+.brand{font-weight:900;letter-spacing:1.6px;color:var(--gold2)}
+.sub{font-size:10px;color:var(--muted)}
+.hero h1{font-size:clamp(22px,6vw,27px);line-height:1.12;margin:21px 0 7px}
+.hero p{color:#d4c8b1;font-size:12px;line-height:1.45;margin:0;max-width:260px}
+.heroactions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.goldbtn{border:0;border-radius:11px;padding:10px 12px;background:linear-gradient(135deg,#f4d58e,#c18e32);color:#211707;font-weight:850;font-size:12px}
+.darkbtn{border:1px solid #80632c;border-radius:11px;padding:9px 11px;background:#17130b;color:var(--gold2);font-weight:750;font-size:12px}
+.side-stats{display:grid;gap:13px;text-align:center;align-content:center;position:relative;z-index:2}
+.side-stat{font-size:10px;line-height:1.25;color:#e6d6b3}
+.side-stat .metric{display:block;font-size:21px;font-weight:900;color:var(--gold2);line-height:1.2;margin-bottom:3px}
+.side-stat .rate{color:#7ee39a}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.quick button{background:#17140e;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:11px 4px;font-weight:750;font-size:12px}
+.quick span{display:block;font-size:21px;color:var(--gold2);margin-bottom:2px}
+.card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 12px 30px #0005}
+h2{font-size:16px;color:var(--gold2);margin:0 0 8px}
+h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
+.muted{color:var(--muted);font-size:12px;margin:5px 0}
+.feedrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font-size:9px;color:var(--gold2);border:1px solid var(--line);padding:4px 7px;border-radius:30px;white-space:nowrap}
+.label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+.balance{font-size:30px;font-weight:900;color:var(--gold2);margin:4px 0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#0d0c0a;border:1px solid #3c301b;border-radius:12px;padding:11px}
+.stat strong{display:block;color:var(--gold2);font-size:15px}
+.stat span{font-size:10px;color:var(--muted)}
+.notice{font-size:10px;border-left:3px solid var(--gold);padding:9px 10px;background:#19150c;color:#d8c99f;border-radius:0 10px 10px 0;margin-top:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0b0a08f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.tab{flex:1;max-width:112px;background:transparent;color:var(--muted);border:0;padding:7px 2px;font-size:10px;font-weight:700;border-radius:10px}
+.tab.active{color:var(--gold2);background:#211b10}
+.tab .ico{display:block;font-size:18px;margin-bottom:2px}
+.screen.hidden{display:none}
+.progress{height:8px;border-radius:99px;background:#302817;overflow:hidden;margin:12px 0}
+.progress span{display:block;width:0;height:100%;background:var(--gold)}
+.drawerback{display:none;position:fixed;inset:0;background:#0009;z-index:8}
+.drawerback.open{display:block}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(86vw,340px);background:#100e0b;border-right:1px solid var(--line);padding:18px 15px;overflow:auto;box-shadow:15px 0 35px #0008}
+.drawerhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawerlink{display:block;width:100%;text-align:left;padding:11px 10px;margin:3px 0;border-radius:10px;text-decoration:none;color:var(--text);border:1px solid transparent;background:transparent;font-size:14px}
+.drawerlink:hover,.drawerlink:focus{background:#211b10;border-color:var(--line);color:var(--gold2)}
+.drawerlabel{font-size:10px;letter-spacing:1.5px;color:var(--gold);margin:16px 10px 5px}
+.submenu{display:none;padding-left:12px;margin:2px 0 8px;border-left:1px solid #80632c}
+.submenu.open{display:block}
+.submenu .drawerlink{font-size:12px;color:#d6c7a7;padding:9px}
+.menu-toggle{display:flex;align-items:center;justify-content:space-between}
+.menu-toggle .chev{color:var(--gold);font-size:12px}
+.social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 14px}
+.social-link{display:grid;place-items:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px}
+.social-link b{font-size:18px}
+.toast{display:none;position:fixed;z-index:20;top:78px;left:14px;right:14px;max-width:580px;margin:auto;background:#211b10;border:1px solid var(--line);padding:11px;border-radius:12px;color:var(--gold2);box-shadow:0 8px 25px #0008}
+.toast.show{display:block}
+.profile-card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}
+.profile-row{display:flex;align-items:center;gap:12px}
+.avatar{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;background:#292216;border:2px solid var(--gold);color:var(--gold2);font-size:24px;font-weight:900}
+.profile-handle{font-size:12px;color:var(--muted)}
+.profile-name{font-size:16px;font-weight:900;color:var(--gold2)}
+.profile-view{margin-left:auto}
+.profile-section{background:#17140e;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.profile-heading{font-size:14px;color:var(--gold2);font-weight:900;margin-bottom:7px}
+.profile-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #38301f;font-size:12px}
+.profile-item:last-child{border-bottom:0}
+.profile-item small{display:block;color:#a99f8d;font-size:10px;line-height:1.4;margin-top:4px;max-width:330px}
+.profile-item button{flex-shrink:0}
+.profile-switch{width:42px;height:22px;accent-color:#d9ad45}
+.profile-action{background:#211b10;border:1px solid #80632c;color:var(--gold2);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800}
+.danger{color:#ff9b91}
+.page-title{font-size:21px;color:var(--gold2);margin:8px 0}
+@media(max-width:360px){.hero-layout{grid-template-columns:minmax(0,1fr) 88px;gap:5px}.side-stat .metric{font-size:18px}.hero{padding-left:13px;padding-right:8px}.hero h1{font-size:21px}.profile-name{font-size:14px}.profile-view{padding:8px;font-size:10px}}
 </style>
 </head>
 <body>
-<header class="topbar"><button class="iconbtn" aria-label="Open menu" onclick="toggleMenu()">☰</button><div class="topbalance">9,364.54976 <small>DHAN</small></div><button class="iconbtn" aria-label="Notifications" onclick="notify('No new DHAN TOKEN announcements yet.')">♧</button></header>
-<div class="drawerback" id="drawerback" onclick="if(event.target===this)toggleMenu()"><aside class="drawer" aria-label="Main menu">
-<div class="drawerhead"><div class="brandline"><div class="brand-mark">D</div><div><div class="brand">DHAN TOKEN</div><div class="sub">MAIN MENU</div></div></div><button class="iconbtn" onclick="toggleMenu()" aria-label="Close menu">×</button></div>
-<div class="drawerlabel">PROFILE</div><button class="drawerlink" onclick="show('profile')">👤 &nbsp; PROFILE</button>
-<div class="drawerlabel">APP</div><button class="drawerlink" onclick="show('home')">⌂ &nbsp; Home</button>
-<button class="drawerlink menu-toggle" onclick="toggleSubmenu('miningMenu')"><span>✦ &nbsp; Mining</span><span>▼</span></button><div class="submenu" id="miningMenu">
-<button class="drawerlink" onclick="show('balanceDashboard')">1. Balance Dashboard</button><button class="drawerlink" onclick="show('miningRate')">2. Mining Rate</button><button class="drawerlink" onclick="show('referralTeam')">3. Referral Team</button><button class="drawerlink" onclick="show('securityCircle')">4. Security Circle</button><button class="drawerlink" onclick="show('mainnetChecklist')">5. Mainnet Checklist</button><button class="drawerlink" onclick="show('roles')">6. Roles</button></div>
-<button class="drawerlink" onclick="show('wallet')">◈ &nbsp; Wallet</button><button class="drawerlink" onclick="show('community')">◎ &nbsp; Community</button><button class="drawerlink" onclick="show('browser')">▣ &nbsp; Ecosystem Browser</button>
-<div class="drawerlabel">ABOUT DHAN</div><button class="drawerlink menu-toggle" onclick="toggleSubmenu('aboutMenu')"><span>ABOUT DHAN</span><span>▼</span></button><div class="submenu" id="aboutMenu">
-<a class="drawerlink" href="whitepaper.html">Whitepaper</a><a class="drawerlink" href="index.html">Website</a><a class="drawerlink" href="index.html#faq">FAQ</a><a class="drawerlink" href="policy.html">Policies</a><a class="drawerlink" href="organization.html">Team</a></div>
-<a class="drawerlink" href="tokenomics.html">Tokenomics</a><a class="drawerlink" href="index.html#principles">Principles</a><a class="drawerlink" href="index.html#roadmap">Roadmap</a>
-<div class="drawerlabel">COMMUNICATION</div><div class="social-row">
-<a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><b>▶</b>YouTube</a><a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><b>f</b>Facebook</a><a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><b>◎</b>Instagram</a><a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><b>in</b>LinkedIn</a><a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><b>➤</b>Telegram</a><a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><b>◉</b>Discord</a><a class="social-link" href="#" onclick="socialPreview(event,'X')"><b>𝕏</b>X</a><a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><b>●</b>Reddit</a></div>
-</aside></div><div class="toast" id="toast" role="status"></div>
-<main class="wrap"><div class="promo"><span>Explore the DHAN Ecosystem</span><button onclick="show('browser')">Explore</button></div>
-<section id="home" class="screen"><div class="hero"><div class="brandline"><div class="brand-mark">D</div><div><div class="brand">DHAN TOKEN</div><div class="sub">A COMMUNITY-FIRST ECOSYSTEM</div></div></div><h1>Welcome to DHAN</h1><p>Building a shared ecosystem for practical digital utility and a global community.</p><button class="goldbtn" onclick="show('mining')">Mining Preview</button> <button class="darkbtn" onclick="show('community')">Community</button></div>
-<div class="quick"><button onclick="show('community')"><span>➤</span>Invite</button><button onclick="show('community')"><span>▣</span>Chat</button><button onclick="show('browser')"><span>◈</span>Explore</button></div>
-<div class="card"><div class="label">DEMO BALANCE</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Illustrative balance only · Not real tokens or a wallet balance.</p><div class="grid"><div class="stat"><strong>0.008 DHAN/h</strong><span>Demo mining rate</span></div><div class="stat"><strong>24 Hours</strong><span>Proposed session cycle</span></div></div></div><div class="card"><h2>DHAN Ecosystem Updates</h2><p class="muted">Updates, milestones and announcements will appear here as the project develops.</p></div><div class="notice">All balance, mining-rate and member figures shown here are demo values only.</div></section>
-<section id="mining" class="screen hidden"><h1 class="page-title">MINING</h1><div class="card"><h2>Session Preview</h2><p class="muted">Proposed 24-hour participation screen. Mining is not active.</p><button class="goldbtn" onclick="notify('Mining is a preview only. No tokens are mined or credited.')">Start Demo Preview</button></div></section>
-<section id="balanceDashboard" class="screen hidden"><h1 class="page-title">BALANCE DASHBOARD</h1><div class="card"><div class="label">DEMO BALANCE</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Not a real token balance.</p></div></section>
-<section id="miningRate" class="screen hidden"><h1 class="page-title">MINING RATE</h1><div class="card"><div class="balance">0.008 DHAN / HOUR</div><p class="muted">Illustrative rate only. No live mining is active.</p></div></section>
-<section id="referralTeam" class="screen hidden"><h1 class="page-title">REFERRAL TEAM</h1><div class="card"><p class="muted">Referral team preview. Invitations and rewards are not active yet.</p></div></section>
-<section id="securityCircle" class="screen hidden"><h1 class="page-title">SECURITY CIRCLE</h1><div class="card"><p class="muted">Security Circle preview. Account protection services are not active.</p></div></section>
-<section id="mainnetChecklist" class="screen hidden"><h1 class="page-title">MAINNET CHECKLIST</h1><div class="card"><p class="muted">Mainnet readiness preview. No DHAN mainnet launch is active.</p></div></section>
-<section id="roles" class="screen hidden"><h1 class="page-title">ROLES</h1><div class="card"><p class="muted">Community roles preview. Role assignment is not active.</p></div></section>
-<section id="wallet" class="screen hidden"><h1 class="page-title">WALLET</h1><div class="card"><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Wallet connection and blockchain transactions are not available.</p></div><div class="notice">Never share a recovery phrase or private key. This preview does not ask for wallet secrets.</div></section>
-<section id="community" class="screen hidden"><h1 class="page-title">COMMUNITY</h1><div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active.</p></div></section>
-<section id="browser" class="screen hidden"><h1 class="page-title">ECOSYSTEM BROWSER</h1><div class="card"><h2>DHAN Ecosystem</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects.</p></div></section>
-<section id="profile" class="screen hidden"><h1 class="page-title">PROFILE</h1><div class="profile-card"><div class="profile-row"><div class="avatar">M</div><div><div class="sub">@Mahi</div><div class="profile-name">MAHI KAPOOR</div></div></div></div>
-<div class="profile-section"><h2>INVITATION</h2><div class="profile-item"><div>Invitation Code<small>YOUR-INVITE-CODE</small></div><button class="profile-action" onclick="copyText('YOUR-INVITE-CODE')">COPY</button></div><div class="profile-item"><div>Referral Link<small>https://minedhan.com/mahi</small></div><button class="profile-action" onclick="copyText('https://minedhan.com/mahi')">COPY</button></div></div>
-<div class="profile-section"><h2>SETTINGS</h2><div class="profile-item">Password <button class="profile-action" onclick="notify('Password settings will be available after secure account setup.')">UPDATE</button></div><div class="profile-item">Hide Real Name <input type="checkbox" aria-label="Hide real name"></div><div class="profile-item">Hide Balance <input type="checkbox" aria-label="Hide balance"></div><div class="profile-item">Push Notification <input type="checkbox" checked aria-label="Push notification"></div><div class="profile-item">Language <span>English</span></div></div>
-<div class="profile-section"><h2>SUPPORT & ACCOUNT</h2><div class="profile-item">Help & Support <button class="profile-action" onclick="notify('Support will be connected later.')">OPEN</button></div><div class="profile-item">Privacy Policy <a href="policy.html">VIEW</a></div><div class="profile-item">Terms & Conditions <a href="policy.html">VIEW</a></div><div class="profile-item">Log Out <button class="profile-action" onclick="notify('Demo profile: no login session is active.')">LOG OUT</button></div></div></section>
+<header class="topbar">
+  <button class="iconbtn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+  <div class="topbalance">9,364.54976 <small>DHAN</small></div>
+  <button class="iconbtn" aria-label="Notifications" onclick="notify('No new DHAN TOKEN announcements yet.')">♧</button>
+</header>
+
+<div class="drawerback" id="drawerback" onclick="if(event.target===this)toggleMenu()">
+  <aside class="drawer" aria-label="Main menu">
+    <div class="drawerhead">
+      <div class="brandline"><div class="brand-mark">D</div><div><div class="brand">DHAN TOKEN</div><div class="sub">MAIN MENU</div></div></div>
+      <button class="iconbtn" onclick="toggleMenu()" aria-label="Close menu">×</button>
+    </div>
+
+    <div class="drawerlabel">PROFILE</div>
+    <button class="drawerlink" onclick="show('profile');toggleMenu()">👤 &nbsp; PROFILE</button>
+
+    <div class="drawerlabel">APP</div>
+    <button class="drawerlink" onclick="show('home');toggleMenu()">⌂ &nbsp; Home</button>
+    <button class="drawerlink menu-toggle" onclick="toggleSubmenu('miningMenu')"><span>✦ &nbsp; Mining</span><span class="chev">▼</span></button>
+    <div class="submenu" id="miningMenu">
+      <button class="drawerlink" onclick="show('balanceDashboard');toggleMenu()">1. Balance Dashboard</button>
+      <button class="drawerlink" onclick="show('miningRate');toggleMenu()">2. Mining Rate</button>
+      <button class="drawerlink" onclick="show('referralTeam');toggleMenu()">3. Referral Team</button>
+      <button class="drawerlink" onclick="show('securityCircle');toggleMenu()">4. Security Circle</button>
+      <button class="drawerlink" onclick="show('mainnetChecklist');toggleMenu()">5. Mainnet Checklist</button>
+      <button class="drawerlink" onclick="show('roles');toggleMenu()">6. Roles</button>
+    </div>
+    <button class="drawerlink" onclick="show('wallet');toggleMenu()">◈ &nbsp; Wallet</button>
+    <button class="drawerlink" onclick="show('community');toggleMenu()">◎ &nbsp; Community</button>
+    <button class="drawerlink" onclick="show('browser');toggleMenu()">▣ &nbsp; Ecosystem Browser</button>
+
+    <div class="drawerlabel">ABOUT DHAN</div>
+    <button class="drawerlink menu-toggle" onclick="toggleSubmenu('aboutMenu')"><span>ABOUT DHAN</span><span class="chev">▼</span></button>
+    <div class="submenu" id="aboutMenu">
+      <a class="drawerlink" href="whitepaper.html">Whitepaper</a>
+      <a class="drawerlink" href="index.html">Website</a>
+      <a class="drawerlink" href="index.html#faq">FAQ</a>
+      <a class="drawerlink" href="policy.html">Policies</a>
+      <a class="drawerlink" href="organization.html">Team</a>
+    </div>
+    <a class="drawerlink" href="tokenomics.html">Tokenomics</a>
+    <a class="drawerlink" href="index.html#principles">Principles</a>
+    <a class="drawerlink" href="index.html#roadmap">Roadmap</a>
+
+    <div class="drawerlabel">COMMUNICATION</div>
+    <div class="social-row">
+      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><b>▶</b>YouTube</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><b>f</b>Facebook</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><b>◎</b>Instagram</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><b>in</b>LinkedIn</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><b>➤</b>Telegram</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><b>◉</b>Discord</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><b>𝕏</b>X</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><b>●</b>Reddit</a>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<main class="wrap">
+  <div class="promo"><span>Explore the DHAN Ecosystem</span><button onclick="show('browser')">Explore</button></div>
+
+  <section id="home" class="screen">
+    <div class="hero">
+      <div class="hero-layout">
+        <div>
+          <div class="brandline"><div class="brand-mark">D</div><div><div class="brand">DHAN TOKEN</div><div class="sub">A COMMUNITY-FIRST ECOSYSTEM</div></div></div>
+          <h1>Welcome to DHAN</h1>
+          <p>Building a shared ecosystem for practical digital utility and a global community.</p>
+          <div class="heroactions"><button class="goldbtn" onclick="show('mining')">Mining Preview</button><button class="darkbtn" onclick="show('community')">Community</button></div>
+        </div>
+        <div class="side-stats">
+          <div class="side-stat"><span class="metric">100%</span>Demo Status</div>
+          <div class="side-stat"><span class="metric">3/211</span>Demo Members</div>
+          <div class="side-stat"><span class="metric rate">0.008</span><span class="rate">DHAN / hour</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="quick">
+      <button onclick="show('community')"><span>➤</span>Invite</button>
+      <button onclick="show('community')"><span>▣</span>Chat</button>
+      <button onclick="show('browser')"><span>◈</span>Explore</button>
+    </div>
+    <div class="card"><div class="label">Demo balance</div><div class="balance">9,364.54976 <span style="font-size:14px">DHAN</span></div><p class="muted">Illustrative balance only · Not real tokens or a wallet balance.</p><div class="grid"><div class="stat"><strong>0.008 DHAN/h</strong><span>Demo mining rate</span></div><div class="stat"><strong>24 Hours</strong><span>Proposed session cycle</span></div></div></div>
+    <div class="card"><div class="feedrow"><h2>DHAN Ecosystem Updates</h2><span class="tag">PROJECT NEWS</span></div><p class="muted">Updates, milestones and announcements will appear here as the project develops.</p><button class="darkbtn" onclick="notify('Project news feed is a preview. Announcements will be added later.')">View Updates</button></div>
+    <div class="card"><h2>Community First</h2><p class="muted">A shared ecosystem concept focused on useful services, transparent participation and community growth.</p></div>
+    <div class="notice">All balance, mining-rate and member figures shown here are demo values only.</div>
+  </section>
+
+  <section id="mining" class="screen hidden">
+    <h1 class="page-title">MINING</h1><p class="muted">Preview of the proposed 24-hour participation screen.</p>
+    <div class="card"><div class="label">Session status</div><div class="balance" style="font-size:27px">Preview only</div><div class="progress"><span id="progress"></span></div><p id="timer" class="muted">No active session</p><button class="goldbtn" onclick="demoSession()">Start Demo Preview</button> <button class="darkbtn" onclick="resetSession()">Reset</button></div>
+    <div class="notice">This button only runs a local visual demonstration. It does not mine, create, or credit DHAN tokens.</div>
+  </section>
+
+  <section id="balanceDashboard" class="screen hidden"><h1 class="page-title">BALANCE DASHBOARD</h1><div class="card"><div class="label">Illustrative balance · DEMO ONLY</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Not a real token balance.</p></div></section>
+  <section id="miningRate" class="screen hidden"><h1 class="page-title">MINING RATE</h1><div class="card"><div class="label">Current demo rate</div><div class="balance">0.008 DHAN / HOUR</div><p class="muted">Illustrative rate only. No live mining is active.</p></div></section>
+  <section id="referralTeam" class="screen hidden"><h1 class="page-title">REFERRAL TEAM</h1><div class="card"><p class="muted">Referral team preview. Referral invitations and rewards are not active yet.</p></div></section>
+  <section id="securityCircle" class="screen hidden"><h1 class="page-title">SECURITY CIRCLE</h1><div class="card"><p class="muted">Security Circle preview. Trusted contacts and account protections will require secure account services.</p></div></section>
+  <section id="mainnetChecklist" class="screen hidden"><h1 class="page-title">MAINNET CHECKLIST</h1><div class="card"><p class="muted">Mainnet readiness checklist preview. No DHAN mainnet launch is currently active.</p></div></section>
+  <section id="roles" class="screen hidden"><h1 class="page-title">ROLES</h1><div class="card"><p class="muted">Community roles preview. Role assignment is not active.</p></div></section>
+
+  <section id="wallet" class="screen hidden"><h1 class="page-title">WALLET</h1><div class="card"><div class="label">Demo available balance</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Wallet connection and blockchain transactions are not available.</p></div><div class="notice">Never share a recovery phrase or private key with anyone. This preview does not ask for wallet secrets.</div></section>
+  <section id="community" class="screen hidden"><h1 class="page-title">COMMUNITY</h1><div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active in this preview.</p></div></section>
+  <section id="browser" class="screen hidden"><h1 class="page-title">ECOSYSTEM BROWSER</h1><div class="card"><h2>DHAN Ecosystem</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects. External links can be added after review.</p><span class="tag">COMING LATER</span></div></section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="screen hidden">
+    <h1 class="page-title">PROFILE</h1>
+    <div id="profileHome" class="profile-card">
+      <div class="profile-row">
+        <div class="avatar">M</div>
+        <div style="min-width:0"><div class="profile-handle">@Mahi</div><div class="profile-name">MAHI KAPOOR</div></div>
+        <button class="goldbtn profile-view" onclick="openProfileDetails()">VIEW PROFILE</button>
+      </div>
+    </div>
+    <div id="profileDetails" style="display:none">
+      <button class="darkbtn" onclick="closeProfileDetails()">← BACK TO PROFILE</button>
+      <div class="profile-card">
+        <div class="profile-row"><div class="avatar">M</div><div><div class="profile-handle">@Mahi</div><div class="profile-name">MAHI KAPOOR</div></div></div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-heading">INVITATION</div>
+        <div class="profile-item"><div>Invitation Code<small id="inviteCode">YOUR-INVITE-CODE</small></div><button class="profile-action" onclick="copyText('YOUR-INVITE-CODE')">COPY</button></div>
+        <div class="profile-item"><div>Referral Link<small>https://minedhan.com/mahi</small></div><button class="profile-action" onclick="copyText('https://minedhan.com/mahi')">COPY</button></div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-heading">3. SETTINGS</div>
+        <div class="profile-item"><div>Password<small>Update your password</small></div><button class="profile-action" onclick="profileAction('Password update')">UPDATE</button></div>
+        <div class="profile-item"><div>Hide Real Name</div><input class="profile-switch" type="checkbox" aria-label="Hide real name"></div>
+        <div class="profile-item"><div>Hide Balance</div><input class="profile-switch" type="checkbox" aria-label="Hide balance"></div>
+        <div class="profile-item"><div>Push Notification</div><input class="profile-switch" type="checkbox" checked aria-label="Push notification"></div>
+        <div class="profile-item"><div>Ads</div><input class="profile-switch" type="checkbox" checked aria-label="Ads"></div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-heading">4. ACCOUNT VERIFICATION</div>
+        <div class="profile-item"><div>Phone Number<small>Change phone number</small></div><button class="profile-action" onclick="profileAction('Phone number change')">CHANGE</button></div>
+        <div class="profile-item"><div>Facebook Verification</div><button class="profile-action" onclick="profileAction('Facebook verification')">VERIFY</button></div>
+        <div class="profile-item"><div>Email Address<small>Update email address</small></div><button class="profile-action" onclick="profileAction('Email update')">UPDATE</button></div>
+        <div class="profile-item"><div>Passkey</div><button class="profile-action" onclick="profileAction('Passkey setup')">SET UP</button></div>
+        <div class="profile-item"><div>Identity Verification<small>KYC verification</small></div><button class="profile-action" onclick="profileAction('Identity verification (KYC)')">VERIFY</button></div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-heading">5. SECURITY</div>
+        <div class="profile-item"><div>Self-Report This Account as Fake<small>Report if this account is a duplicate or fake one.</small></div><button class="profile-action" onclick="profileAction('Fake account report')">REPORT</button></div>
+        <div class="profile-item"><div>Report Compromised Account<small>Report if you accidentally shared your password or noticed suspicious activity on your account.</small></div><button class="profile-action" onclick="profileAction('Compromised account report')">REPORT</button></div>
+        <div class="profile-item"><div class="danger">Account Deletion<small>Tap here to delete your account.</small></div><button class="profile-action danger" onclick="confirmDemoDeletion()">DELETE</button></div>
+      </div>
+      <div class="notice">Profile actions are interface previews. Secure account services and backend integration are required before they can change account data.</div>
+    </div>
+  </section>
 </main>
-<nav class="tabs"><button class="tab active" data-screen="home" onclick="show('home')"><span>⌂</span>Home</button><button class="tab" data-screen="mining" onclick="show('mining')"><span>✦</span>Mining</button><button class="tab" data-screen="wallet" onclick="show('wallet')"><span>◈</span>Wallet</button><button class="tab" data-screen="community" onclick="show('community')"><span>◎</span>Community</button><button class="tab" data-screen="browser" onclick="show('browser')"><span>▣</span>Browser</button></nav>
+
+<nav class="tabs" aria-label="App preview navigation">
+  <button class="tab active" data-tab="home" onclick="show('home')"><span class="ico">⌂</span>Home</button>
+  <button class="tab" data-tab="mining" onclick="show('mining')"><span class="ico">✦</span>Mining</button>
+  <button class="tab" data-tab="wallet" onclick="show('wallet')"><span class="ico">◈</span>Wallet</button>
+  <button class="tab" data-tab="community" onclick="show('community')"><span class="ico">◎</span>Community</button>
+  <button class="tab" data-tab="browser" onclick="show('browser')"><span class="ico">▣</span>Browser</button>
+</nav>
+
 <script>
-function show(name){let target=document.getElementById(name);if(!target||!target.classList.contains('screen'))name='home';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.screen===name));closeMenu();window.scrollTo(0,0)}
+let demoSeconds=0,demoInterval=null;
+function show(name){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
+  const target=document.getElementById(name);
+  if(target) target.classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name || (name==='balanceDashboard'||name==='miningRate'||name==='referralTeam'||name==='securityCircle'||name==='mainnetChecklist'||name==='roles')&&x.dataset.tab==='mining'));
+  window.scrollTo(0,0);
+}
 function toggleMenu(){document.getElementById('drawerback').classList.toggle('open')}
-function closeMenu(){document.getElementById('drawerback').classList.remove('open')}
-function toggleSubmenu(id){let el=document.getElementById(id);if(el)el.classList.toggle('open')}
-function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-function socialPreview(e,name){e.preventDefault();notify(name+' official account link will be connected after account setup.')}
-function copyText(value){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>notify('Copied to clipboard.')).catch(()=>notify(value))}else notify(value)}
-document.addEventListener('DOMContentLoaded',()=>show('home'));
+function toggleSubmenu(id){document.getElementById(id).classList.toggle('open')}
+let toastTimer;
+function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function demoSession(){
+  if(demoInterval)return;
+  document.getElementById('timer').textContent='Demo running: 00:00';
+  demoInterval=setInterval(()=>{demoSeconds++;document.getElementById('timer').textContent='Demo running: '+String(Math.floor(demoSeconds/60)).padStart(2,'0')+':'+String(demoSeconds%60).padStart(2,'0');document.getElementById('progress').style.width=(demoSeconds%60/60*100)+'%'},1000)
+}
+function resetSession(){clearInterval(demoInterval);demoInterval=null;demoSeconds=0;document.getElementById('timer').textContent='No active session';document.getElementById('progress').style.width='0%'}
+function openProfileDetails(){document.getElementById('profileHome').style.display='none';document.getElementById('profileDetails').style.display='block';window.scrollTo(0,0)}
+function closeProfileDetails(){document.getElementById('profileDetails').style.display='none';document.getElementById('profileHome').style.display='block';window.scrollTo(0,0)}
+async function copyText(value){try{await navigator.clipboard.writeText(value);notify('Copied successfully: '+value)}catch(e){notify('Copy is unavailable in this preview. Please copy manually: '+value)}}
+function profileAction(action){notify(action+' will work after secure backend integration.')}
+function confirmDemoDeletion(){if(confirm('This is only a demo. No account will be deleted. Continue?'))notify('Demo only. No account has been deleted.')}
+function socialPreview(event,name){event.preventDefault();notify(name+' official link will be connected later.')}
 </script>
 </body>
 </html>
