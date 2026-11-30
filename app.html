@@ -69,9 +69,17 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 .submenu .drawerlink{font-size:12px;color:#d6c7a7;padding:9px}
 .menu-toggle{display:flex;align-items:center;justify-content:space-between}
 .menu-toggle .chev{color:var(--gold);font-size:12px}
-.social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:9px 0 14px}
-.social-link{display:grid;place-items:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:11px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px}
-.social-link b{font-size:18px}
+
+/* COMMUNITY AND EIGHT SVG SOCIAL ICONS */
+.community-title{text-align:center;color:var(--gold2);font-size:17px;font-weight:950;letter-spacing:1.5px;margin:3px 0 5px}
+.community-subtitle{text-align:center;color:var(--muted);font-size:11px;margin:0 0 14px}
+.social-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.social-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:82px;border:1px solid var(--line);border-radius:13px;color:var(--gold2);text-decoration:none;background:#17140e;font-size:10px;font-weight:750;transition:.2s}
+.social-link:hover{background:#29200f;border-color:var(--gold)}
+.social-link svg{width:27px;height:27px;display:block;fill:currentColor}
+.social-link .stroke-icon{fill:none;stroke:currentColor;stroke-width:2}
+.social-link .icon-fill{fill:currentColor}
+.social-link .icon-cut{fill:#17140e}
 .toast{display:none;position:fixed;z-index:20;top:78px;left:14px;right:14px;max-width:580px;margin:auto;background:#211b10;border:1px solid var(--line);padding:11px;border-radius:12px;color:var(--gold2);box-shadow:0 8px 25px #0008}
 .toast.show{display:block}
 .profile-card{background:linear-gradient(145deg,#1b170f,#100f0c);border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}
@@ -90,7 +98,7 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 .profile-action{background:#211b10;border:1px solid #80632c;color:var(--gold2);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800}
 .danger{color:#ff9b91}
 .page-title{font-size:21px;color:var(--gold2);margin:8px 0}
-@media(max-width:360px){.hero-layout{grid-template-columns:minmax(0,1fr) 88px;gap:5px}.side-stat .metric{font-size:18px}.hero{padding-left:13px;padding-right:8px}.hero h1{font-size:21px}.profile-name{font-size:14px}.profile-view{padding:8px;font-size:10px}}
+@media(max-width:360px){.hero-layout{grid-template-columns:minmax(0,1fr) 88px;gap:5px}.side-stat .metric{font-size:18px}.hero{padding-left:13px;padding-right:8px}.hero h1{font-size:21px}.profile-name{font-size:14px}.profile-view{padding:8px;font-size:10px}.social-row{gap:6px}.social-link{min-height:74px}}
 </style>
 </head>
 <body>
@@ -123,7 +131,7 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     </div>
     <button class="drawerlink" onclick="show('wallet');toggleMenu()">◈ &nbsp; Wallet</button>
     <button class="drawerlink" onclick="show('community');toggleMenu()">◎ &nbsp; Community</button>
-    <button class="drawerlink" onclick="show('browser');toggleMenu()">▣ &nbsp; Ecosystem Browser</button>
+    <button class="drawerlink" onclick="show('ecosystem');toggleMenu()">✧ &nbsp; DHAN ECOSYSTEM</button>
 
     <div class="drawerlabel">ABOUT DHAN</div>
     <button class="drawerlink menu-toggle" onclick="toggleSubmenu('aboutMenu')"><span>ABOUT DHAN</span><span class="chev">▼</span></button>
@@ -138,16 +146,40 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <a class="drawerlink" href="index.html#principles">Principles</a>
     <a class="drawerlink" href="index.html#roadmap">Roadmap</a>
 
-    <div class="drawerlabel">COMMUNICATION</div>
+    <div class="drawerlabel">JOIN OUR COMMUNITY</div>
     <div class="social-row">
-      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><b>▶</b>YouTube</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><b>f</b>Facebook</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><b>◎</b>Instagram</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><b>in</b>LinkedIn</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><b>➤</b>Telegram</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><b>◉</b>Discord</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'X')"><b>𝕏</b>X</a>
-      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><b>●</b>Reddit</a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg>
+        YouTube
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8h3.2Z"/></svg>
+        Facebook
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" class="stroke-icon" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        Instagram
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.6 9h3.2v11H3.6V9Zm5.2 0h3.1v1.5h.1A3.4 3.4 0 0 1 15 8.7c3.3 0 3.9 2.1 3.9 4.8V20h-3.2v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H8.8V9Z"/></svg>
+        LinkedIn
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.8 4.2-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
+        Telegram
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Discord')" aria-label="Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-1.9-1.9-.9.5-.4a12.5 12.5 0 0 0 11.4 0l.5.4-1.9.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.4-3.2-12Zm-11 9.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+        Discord
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'X')" aria-label="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+        X
+      </a>
+      <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')" aria-label="Reddit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12a2.5 2.5 0 0 0-4.2-1.8 12 12 0 0 0-4.6-1.4l.8-3.7 2.6.6a1.8 1.8 0 1 0 .2-1.1l-3.3-.8a.6.6 0 0 0-.7.5l-1 4.5a12 12 0 0 0-4.6 1.4A2.5 2.5 0 1 0 3.5 14a5 5 0 0 0-.1 1c0 3.4 3.9 6.2 8.6 6.2s8.6-2.8 8.6-6.2a5 5 0 0 0-.1-1 2.5 2.5 0 0 0 1-2Zm-13 2.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm7.1 3.4a5.3 5.3 0 0 1-3.6 1.1 5.3 5.3 0 0 1-3.6-1.1.5.5 0 0 1 .7-.7 4.3 4.3 0 0 0 2.9.9 4.3 4.3 0 0 0 2.9-.9.5.5 0 0 1 .7.7Zm-.1-3.4a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>
+        Reddit
+      </a>
     </div>
   </aside>
 </div>
@@ -155,7 +187,7 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 <div class="toast" id="toast" role="status"></div>
 
 <main class="wrap">
-  <div class="promo"><span>Explore the DHAN Ecosystem</span><button onclick="show('browser')">Explore</button></div>
+  <div class="promo"><span>Explore the DHAN Ecosystem</span><button onclick="show('ecosystem')">DHAN ECOSYSTEM</button></div>
 
   <section id="home" class="screen">
     <div class="hero">
@@ -176,11 +208,26 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
     <div class="quick">
       <button onclick="show('community')"><span>➤</span>Invite</button>
       <button onclick="show('community')"><span>▣</span>Chat</button>
-      <button onclick="show('browser')"><span>◈</span>Explore</button>
+      <button onclick="show('ecosystem')"><span>◈</span>Explore</button>
     </div>
     <div class="card"><div class="label">Demo balance</div><div class="balance">9,364.54976 <span style="font-size:14px">DHAN</span></div><p class="muted">Illustrative balance only · Not real tokens or a wallet balance.</p><div class="grid"><div class="stat"><strong>0.008 DHAN/h</strong><span>Demo mining rate</span></div><div class="stat"><strong>24 Hours</strong><span>Proposed session cycle</span></div></div></div>
     <div class="card"><div class="feedrow"><h2>DHAN Ecosystem Updates</h2><span class="tag">PROJECT NEWS</span></div><p class="muted">Updates, milestones and announcements will appear here as the project develops.</p><button class="darkbtn" onclick="notify('Project news feed is a preview. Announcements will be added later.')">View Updates</button></div>
     <div class="card"><h2>Community First</h2><p class="muted">A shared ecosystem concept focused on useful services, transparent participation and community growth.</p></div>
+
+    <div class="card">
+      <div class="community-title">JOIN OUR COMMUNITY</div>
+      <p class="community-subtitle">Connect with DHAN TOKEN across our communication platforms</p>
+      <div class="social-row">
+        <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg>YouTube</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8h3.2Z"/></svg>Facebook</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')" aria-label="Instagram"><svg viewBox="0 0 24 24" class="stroke-icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.6 9h3.2v11H3.6V9Zm5.2 0h3.1v1.5h.1A3.4 3.4 0 0 1 15 8.7c3.3 0 3.9 2.1 3.9 4.8V20h-3.2v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H8.8V9Z"/></svg>LinkedIn</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="m21.8 4.2-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>Telegram</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Discord')" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-1.9-1.9-.9.5-.4a12.5 12.5 0 0 0 11.4 0l.5.4-1.9.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.4-3.2-12Zm-11 9.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'X')" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>X</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')" aria-label="Reddit"><svg viewBox="0 0 24 24"><path d="M21.5 12a2.5 2.5 0 0 0-4.2-1.8 12 12 0 0 0-4.6-1.4l.8-3.7 2.6.6a1.8 1.8 0 1 0 .2-1.1l-3.3-.8a.6.6 0 0 0-.7.5l-1 4.5a12 12 0 0 0-4.6 1.4A2.5 2.5 0 1 0 3.5 14a5 5 0 0 0-.1 1c0 3.4 3.9 6.2 8.6 6.2s8.6-2.8 8.6-6.2a5 5 0 0 0-.1-1 2.5 2.5 0 0 0 1-2Zm-13 2.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm7.1 3.4a5.3 5.3 0 0 1-3.6 1.1 5.3 5.3 0 0 1-3.6-1.1.5.5 0 0 1 .7-.7 4.3 4.3 0 0 0 2.9.9 4.3 4.3 0 0 0 2.9-.9.5.5 0 0 1 .7.7Zm-.1-3.4a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>Reddit</a>
+      </div>
+    </div>
     <div class="notice">All balance, mining-rate and member figures shown here are demo values only.</div>
   </section>
 
@@ -198,8 +245,32 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
   <section id="roles" class="screen hidden"><h1 class="page-title">ROLES</h1><div class="card"><p class="muted">Community roles preview. Role assignment is not active.</p></div></section>
 
   <section id="wallet" class="screen hidden"><h1 class="page-title">WALLET</h1><div class="card"><div class="label">Demo available balance</div><div class="balance">9,364.54976 DHAN</div><p class="muted">Sample display only. Wallet connection and blockchain transactions are not available.</p></div><div class="notice">Never share a recovery phrase or private key with anyone. This preview does not ask for wallet secrets.</div></section>
-  <section id="community" class="screen hidden"><h1 class="page-title">COMMUNITY</h1><div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active in this preview.</p></div></section>
-  <section id="browser" class="screen hidden"><h1 class="page-title">ECOSYSTEM BROWSER</h1><div class="card"><h2>DHAN Ecosystem</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects. External links can be added after review.</p><span class="tag">COMING LATER</span></div></section>
+  <section id="community" class="screen hidden">
+    <h1 class="page-title">COMMUNITY</h1>
+    <div class="card"><h2>Community Updates</h2><p class="muted">Community features are under design. No accounts, live chat, referrals or rewards are active in this preview.</p></div>
+    <div class="card">
+      <div class="community-title">JOIN OUR COMMUNITY</div>
+      <p class="community-subtitle">Connect with DHAN TOKEN across our communication platforms</p>
+      <div class="social-row">
+        <a class="social-link" href="#" onclick="socialPreview(event,'YouTube')"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z"/></svg>YouTube</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Facebook')"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.8v8h3.2Z"/></svg>Facebook</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Instagram')"><svg viewBox="0 0 24 24" class="stroke-icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'LinkedIn')"><svg viewBox="0 0 24 24"><path d="M5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.6 9h3.2v11H3.6V9Zm5.2 0h3.1v1.5h.1A3.4 3.4 0 0 1 15 8.7c3.3 0 3.9 2.1 3.9 4.8V20h-3.2v-5.8c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H8.8V9Z"/></svg>LinkedIn</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Telegram')"><svg viewBox="0 0 24 24"><path d="m21.8 4.2-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>Telegram</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Discord')"><svg viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-1.9-1.9-.9.5-.4a12.5 12.5 0 0 0 11.4 0l.5.4-1.9.9 1.2 1.9a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.4-3.2-12Zm-11 9.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'X')"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>X</a>
+        <a class="social-link" href="#" onclick="socialPreview(event,'Reddit')"><svg viewBox="0 0 24 24"><path d="M21.5 12a2.5 2.5 0 0 0-4.2-1.8 12 12 0 0 0-4.6-1.4l.8-3.7 2.6.6a1.8 1.8 0 1 0 .2-1.1l-3.3-.8a.6.6 0 0 0-.7.5l-1 4.5a12 12 0 0 0-4.6 1.4A2.5 2.5 0 1 0 3.5 14a5 5 0 0 0-.1 1c0 3.4 3.9 6.2 8.6 6.2s8.6-2.8 8.6-6.2a5 5 0 0 0-.1-1 2.5 2.5 0 0 0 1-2Zm-13 2.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm7.1 3.4a5.3 5.3 0 0 1-3.6 1.1 5.3 5.3 0 0 1-3.6-1.1.5.5 0 0 1 .7-.7 4.3 4.3 0 0 0 2.9.9 4.3 4.3 0 0 0 2.9-.9.5.5 0 0 1 .7.7Zm-.1-3.4a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>Reddit</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecosystem" class="screen hidden">
+    <h1 class="page-title">DHAN ECOSYSTEM</h1>
+    <div class="card"><h2>One Shared Ecosystem</h2><p class="muted">A connected digital ecosystem designed to bring community, communication, browsing and useful services together under DHAN TOKEN.</p></div>
+    <div class="card"><h2>Communication</h2><p class="muted">Connect with the DHAN community through our communication platforms.</p><button class="goldbtn" onclick="show('community')">JOIN OUR COMMUNITY</button></div>
+    <div class="card"><h2>Ecosystem Browser</h2><p class="muted">A planned browsing space for useful websites, digital services and community projects. External links can be added after review.</p><span class="tag">COMING LATER</span></div>
+    <div class="notice">DHAN Ecosystem services are currently a design preview. External platform accounts and live services will be connected after setup.</div>
+  </section>
 
   <!-- PROFILE -->
   <section id="profile" class="screen hidden">
@@ -216,13 +287,11 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
       <div class="profile-card">
         <div class="profile-row"><div class="avatar">M</div><div><div class="profile-handle">@Mahi</div><div class="profile-name">MAHI KAPOOR</div></div></div>
       </div>
-
       <div class="profile-section">
         <div class="profile-heading">INVITATION</div>
         <div class="profile-item"><div>Invitation Code<small id="inviteCode">YOUR-INVITE-CODE</small></div><button class="profile-action" onclick="copyText('YOUR-INVITE-CODE')">COPY</button></div>
         <div class="profile-item"><div>Referral Link<small>https://minedhan.com/mahi</small></div><button class="profile-action" onclick="copyText('https://minedhan.com/mahi')">COPY</button></div>
       </div>
-
       <div class="profile-section">
         <div class="profile-heading">3. SETTINGS</div>
         <div class="profile-item"><div>Password<small>Update your password</small></div><button class="profile-action" onclick="profileAction('Password update')">UPDATE</button></div>
@@ -231,7 +300,6 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
         <div class="profile-item"><div>Push Notification</div><input class="profile-switch" type="checkbox" checked aria-label="Push notification"></div>
         <div class="profile-item"><div>Ads</div><input class="profile-switch" type="checkbox" checked aria-label="Ads"></div>
       </div>
-
       <div class="profile-section">
         <div class="profile-heading">4. ACCOUNT VERIFICATION</div>
         <div class="profile-item"><div>Phone Number<small>Change phone number</small></div><button class="profile-action" onclick="profileAction('Phone number change')">CHANGE</button></div>
@@ -240,10 +308,9 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
         <div class="profile-item"><div>Passkey</div><button class="profile-action" onclick="profileAction('Passkey setup')">SET UP</button></div>
         <div class="profile-item"><div>Identity Verification<small>KYC verification</small></div><button class="profile-action" onclick="profileAction('Identity verification (KYC)')">VERIFY</button></div>
       </div>
-
       <div class="profile-section">
         <div class="profile-heading">5. SECURITY</div>
-        <div class="profile-item"><div>Self-Report This Account as Fake<small>Report if this account is a duplicate or fake one.</small></div><button class="profile-action" onclick="profileAction('Fake account report')">REPORT</button></div>
+        <div class="profile-item"><div class="danger">Self-Report This Account as Fake<small>Report if this account is a duplicate or fake one.</small></div><button class="profile-action" onclick="profileAction('Fake account report')">REPORT</button></div>
         <div class="profile-item"><div>Report Compromised Account<small>Report if you accidentally shared your password or noticed suspicious activity on your account.</small></div><button class="profile-action" onclick="profileAction('Compromised account report')">REPORT</button></div>
         <div class="profile-item"><div class="danger">Account Deletion<small>Tap here to delete your account.</small></div><button class="profile-action danger" onclick="confirmDemoDeletion()">DELETE</button></div>
       </div>
@@ -257,55 +324,82 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
   <button class="tab" data-tab="mining" onclick="show('mining')"><span class="ico">✦</span>Mining</button>
   <button class="tab" data-tab="wallet" onclick="show('wallet')"><span class="ico">◈</span>Wallet</button>
   <button class="tab" data-tab="community" onclick="show('community')"><span class="ico">◎</span>Community</button>
-  <button class="tab" data-tab="browser" onclick="show('browser')"><span class="ico">▣</span>Browser</button>
+  <button class="tab" data-tab="ecosystem" onclick="show('ecosystem')"><span class="ico">✧</span>DHAN</button>
 </nav>
 
 <script>
 let demoSeconds=0,demoInterval=null;
 function show(name){
-  const screens = document.querySelectorAll('.screen');
-  let target = document.getElementById(name);
-
-  // If a menu item ever points to an unknown section, return safely to Home
-  // instead of hiding every screen and leaving a blank page.
-  if (!target || !target.classList.contains('screen')) {
-    name = 'home';
-    target = document.getElementById('home');
+  const screens=document.querySelectorAll('.screen');
+  let target=document.getElementById(name);
+  if(!target||!target.classList.contains('screen')){
+    name='home';
+    target=document.getElementById('home');
   }
-
-  screens.forEach(screen => screen.classList.add('hidden'));
+  screens.forEach(screen=>screen.classList.add('hidden'));
   target.classList.remove('hidden');
-
-  const miningPages = ['balanceDashboard','miningRate','referralTeam','securityCircle','mainnetChecklist','roles'];
-  document.querySelectorAll('.tab').forEach(tab => {
-    const isActive = tab.dataset.tab === name || (miningPages.includes(name) && tab.dataset.tab === 'mining');
-    tab.classList.toggle('active', isActive);
+  const miningPages=['balanceDashboard','miningRate','referralTeam','securityCircle','mainnetChecklist','roles'];
+  document.querySelectorAll('.tab').forEach(tab=>{
+    const isActive=tab.dataset.tab===name||(miningPages.includes(name)&&tab.dataset.tab==='mining');
+    tab.classList.toggle('active',isActive);
   });
-
-  window.scrollTo({top:0, behavior:'instant'});
+  window.scrollTo({top:0,behavior:'instant'});
 }
 function toggleMenu(){document.getElementById('drawerback').classList.toggle('open')}
 function toggleSubmenu(id){document.getElementById(id).classList.toggle('open')}
 let toastTimer;
-function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function notify(message){
+  const t=document.getElementById('toast');
+  t.textContent=message;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
 function demoSession(){
   if(demoInterval)return;
   document.getElementById('timer').textContent='Demo running: 00:00';
-  demoInterval=setInterval(()=>{demoSeconds++;document.getElementById('timer').textContent='Demo running: '+String(Math.floor(demoSeconds/60)).padStart(2,'0')+':'+String(demoSeconds%60).padStart(2,'0');document.getElementById('progress').style.width=(demoSeconds%60/60*100)+'%'},1000)
+  demoInterval=setInterval(()=>{
+    demoSeconds++;
+    document.getElementById('timer').textContent='Demo running: '+String(Math.floor(demoSeconds/60)).padStart(2,'0')+':'+String(demoSeconds%60).padStart(2,'0');
+    document.getElementById('progress').style.width=(demoSeconds%60/60*100)+'%';
+  },1000);
 }
-function resetSession(){clearInterval(demoInterval);demoInterval=null;demoSeconds=0;document.getElementById('timer').textContent='No active session';document.getElementById('progress').style.width='0%'}
-function openProfileDetails(){document.getElementById('profileHome').style.display='none';document.getElementById('profileDetails').style.display='block';window.scrollTo(0,0)}
-function closeProfileDetails(){document.getElementById('profileDetails').style.display='none';document.getElementById('profileHome').style.display='block';window.scrollTo(0,0)}
-async function copyText(value){try{await navigator.clipboard.writeText(value);notify('Copied successfully: '+value)}catch(e){notify('Copy is unavailable in this preview. Please copy manually: '+value)}}
+function resetSession(){
+  clearInterval(demoInterval);
+  demoInterval=null;
+  demoSeconds=0;
+  document.getElementById('timer').textContent='No active session';
+  document.getElementById('progress').style.width='0%';
+}
+function openProfileDetails(){
+  document.getElementById('profileHome').style.display='none';
+  document.getElementById('profileDetails').style.display='block';
+  window.scrollTo(0,0);
+}
+function closeProfileDetails(){
+  document.getElementById('profileDetails').style.display='none';
+  document.getElementById('profileHome').style.display='block';
+  window.scrollTo(0,0);
+}
+async function copyText(value){
+  try{
+    await navigator.clipboard.writeText(value);
+    notify('Copied successfully: '+value);
+  }catch(e){
+    notify('Copy is unavailable in this preview. Please copy manually: '+value);
+  }
+}
 function profileAction(action){notify(action+' will work after secure backend integration.')}
-function confirmDemoDeletion(){if(confirm('This is only a demo. No account will be deleted. Continue?'))notify('Demo only. No account has been deleted.')}
-function socialPreview(event,name){event.preventDefault();notify(name+' official link will be connected later.')}
-
-// Always open the app on the Home screen after the page has loaded.
-// This also repairs a blank screen if the app was restored from an old state.
-document.addEventListener('DOMContentLoaded', () => {
-  show('home');
-});
+function confirmDemoDeletion(){
+  if(confirm('This is only a demo. No account will be deleted. Continue?')){
+    notify('Demo only. No account has been deleted.');
+  }
+}
+function socialPreview(event,name){
+  event.preventDefault();
+  notify(name+' official account link will be connected later.');
+}
+document.addEventListener('DOMContentLoaded',()=>show('home'));
 </script>
 </body>
 </html>
