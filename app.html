@@ -263,11 +263,26 @@ h3{font-size:14px;color:var(--gold2);margin:0 0 7px}
 <script>
 let demoSeconds=0,demoInterval=null;
 function show(name){
-  document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
-  const target=document.getElementById(name);
-  if(target) target.classList.remove('hidden');
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name || (name==='balanceDashboard'||name==='miningRate'||name==='referralTeam'||name==='securityCircle'||name==='mainnetChecklist'||name==='roles')&&x.dataset.tab==='mining'));
-  window.scrollTo(0,0);
+  const screens = document.querySelectorAll('.screen');
+  let target = document.getElementById(name);
+
+  // If a menu item ever points to an unknown section, return safely to Home
+  // instead of hiding every screen and leaving a blank page.
+  if (!target || !target.classList.contains('screen')) {
+    name = 'home';
+    target = document.getElementById('home');
+  }
+
+  screens.forEach(screen => screen.classList.add('hidden'));
+  target.classList.remove('hidden');
+
+  const miningPages = ['balanceDashboard','miningRate','referralTeam','securityCircle','mainnetChecklist','roles'];
+  document.querySelectorAll('.tab').forEach(tab => {
+    const isActive = tab.dataset.tab === name || (miningPages.includes(name) && tab.dataset.tab === 'mining');
+    tab.classList.toggle('active', isActive);
+  });
+
+  window.scrollTo({top:0, behavior:'instant'});
 }
 function toggleMenu(){document.getElementById('drawerback').classList.toggle('open')}
 function toggleSubmenu(id){document.getElementById(id).classList.toggle('open')}
@@ -285,6 +300,12 @@ async function copyText(value){try{await navigator.clipboard.writeText(value);no
 function profileAction(action){notify(action+' will work after secure backend integration.')}
 function confirmDemoDeletion(){if(confirm('This is only a demo. No account will be deleted. Continue?'))notify('Demo only. No account has been deleted.')}
 function socialPreview(event,name){event.preventDefault();notify(name+' official link will be connected later.')}
+
+// Always open the app on the Home screen after the page has loaded.
+// This also repairs a blank screen if the app was restored from an old state.
+document.addEventListener('DOMContentLoaded', () => {
+  show('home');
+});
 </script>
 </body>
 </html>
