@@ -3,130 +3,503 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DHAN TOKEN proposed tokenomics — an early-stage concept document.">
-  <title>DHAN TOKEN | Tokenomics</title>
+  <meta name="description" content="DHAN TOKEN proposed tokenomics, fixed supply and allocation plan.">
+  <title>Tokenomics | DHAN TOKEN</title>
+
   <style>
-    :root { --gold:#d6b45c; --gold2:#f1d98b; --bg:#080808; --panel:#141414; --muted:#b8b1a0; --line:#3b321e; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:#f7f3e9; font:16px/1.65 Arial,sans-serif; }
-    header { padding:28px 18px; text-align:center; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#17130a,#080808); }
-    .logo { width:66px; height:66px; object-fit:contain; border:1px solid var(--gold); border-radius:50%; padding:5px; }
-    h1,h2,h3 { color:var(--gold2); line-height:1.2; }
-    h1 { margin:12px 0 4px; letter-spacing:2px; }
-    .tag { color:var(--muted); margin:0; }
-    nav { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; padding:14px; border-bottom:1px solid var(--line); }
-    nav a { color:var(--gold2); text-decoration:none; }
-    main { width:min(960px,92%); margin:28px auto 60px; }
-    .notice { border:1px solid #8c6e2e; background:#211a0c; padding:16px; border-radius:12px; color:#f3e4b7; }
-    .hero { text-align:center; padding:26px 10px; }
-    .hero p { color:var(--muted); max-width:700px; margin:12px auto; }
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:24px 0; }
-    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
-    .big { font-size:clamp(24px,4vw,34px); font-weight:bold; color:var(--gold2); }
-    .muted { color:var(--muted); }
-    .allocation { margin:26px 0; }
-    .chart-layout { display:grid; grid-template-columns:minmax(220px, .9fr) minmax(250px,1.1fr); align-items:center; gap:28px; margin:22px 0 10px; }
-    .donut-wrap { display:grid; place-items:center; padding:12px; }
-    .donut { width:min(270px,70vw); aspect-ratio:1; border-radius:50%; background:conic-gradient(#f1d98b 0 40%,#c99d43 40% 60%,#98712d 60% 80%,#e8c76e 80% 90%,#6f5528 90% 100%); position:relative; box-shadow:0 0 28px #d6b45c22; }
-    .donut::after { content:""; position:absolute; inset:25%; border-radius:50%; background:var(--panel); border:1px solid var(--line); }
-    .donut-center { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-    .donut-center strong { color:var(--gold2); font-size:clamp(20px,4vw,28px); line-height:1.2; }
-    .donut-center span { color:var(--muted); font-size:13px; }
-    .legend { display:grid; gap:13px; }
-    .legend-item { display:grid; grid-template-columns:13px 1fr auto; align-items:center; gap:10px; }
-    .swatch { width:12px; height:12px; border-radius:3px; }
-    .legend-item strong { color:#f7f3e9; }
-    .legend-item span:last-child { color:var(--gold2); font-weight:bold; white-space:nowrap; }
-    .item { margin:18px 0; }
-    .item-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .bar { height:13px; background:#302a1d; border-radius:20px; overflow:hidden; margin-top:8px; }
-    .fill { height:100%; background:linear-gradient(90deg,#a9822e,var(--gold2)); border-radius:20px; }
-    ul { padding-left:22px; }
-    footer { text-align:center; border-top:1px solid var(--line); padding:24px 14px; color:var(--muted); }
-    a.back { color:var(--gold2); }
-    @media(max-width:620px) { .chart-layout { grid-template-columns:1fr; gap:8px; } .donut { width:230px; } .legend { max-width:420px; width:100%; margin:auto; } }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: #f5f5f5;
+      line-height: 1.7;
+    }
+
+    :root {
+      --gold: #d6ad55;
+      --gold-light: #f3d78b;
+      --dark-card: #151515;
+      --muted: #b9b9b9;
+    }
+
+    header {
+      background: #050505;
+      border-bottom: 1px solid rgba(214,173,85,0.35);
+      padding: 18px 6%;
+    }
+
+    .nav {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #eeeeee;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold-light);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+      background: radial-gradient(ellipse at top, #29200e 0%, #080808 65%);
+    }
+
+    .hero h1 {
+      color: var(--gold-light);
+      font-size: clamp(34px, 6vw, 54px);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px 70px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--gold-light);
+      font-size: 27px;
+      margin: 35px 0 22px;
+    }
+
+    .supply-card {
+      background: linear-gradient(135deg, #1d1a12, #111111);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .supply-card .label {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .supply-number {
+      color: var(--gold-light);
+      font-size: clamp(38px, 8vw, 58px);
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .supply-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .allocation-card {
+      background: var(--dark-card);
+      border: 1px solid #393126;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .allocation-card h3 {
+      color: var(--gold-light);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .allocation-card .amount {
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: bold;
+      margin: 8px 0 3px;
+    }
+
+    .allocation-card .percentage {
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .allocation-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #333333;
+      border-radius: 20px;
+      margin-top: 17px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #a77b28, #f3d78b);
+      border-radius: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--dark-card);
+      border: 1px solid #393126;
+      border-radius: 14px;
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #333333;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--gold-light);
+      background: #211b10;
+    }
+
+    td {
+      color: #eeeeee;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-card {
+      background: var(--dark-card);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 22px;
+      margin-top: 22px;
+    }
+
+    .info-card h3 {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .notice {
+      border: 1px solid #80672f;
+      background: #1c180f;
+      color: #e8d7ae;
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 28px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      background: #050505;
+      border-top: 1px solid rgba(214,173,85,0.3);
+      padding: 25px 15px;
+      color: #999999;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .allocation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
-    <img class="logo" src="dhan-token-logo.jpg" alt="DHAN TOKEN logo" onerror="this.style.display='none'">
-    <h1>DHAN TOKEN</h1>
-    <p class="tag">Proposed Tokenomics</p>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="dhan-token-logo.jpg" alt="DHAN TOKEN Logo">
+        <span>DHAN TOKEN</span>
+      </a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="tokenomics.html" class="active">Tokenomics</a>
+      </nav>
+    </div>
   </header>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="whitepaper.html">Whitepaper</a>
-  </nav>
-  <main>
-    <section class="hero">
-      <h2>Token Distribution Plan</h2>
-      <p>A transparent, draft allocation proposal for community participation, development and ecosystem growth.</p>
+
+  <section class="hero">
+    <h1>TOKENOMICS</h1>
+    <p>
+      A transparent proposed supply and allocation structure
+      for the DHAN TOKEN ecosystem.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <section class="supply-card">
+      <div class="label">Proposed Total Fixed Supply</div>
+      <div class="supply-number">51,000</div>
+      <p>DHAN TOKENS</p>
     </section>
 
-    <div class="notice">
-      <strong>Important — proposal only:</strong> DHAN TOKEN is an early-stage concept. The figures below are proposed planning figures, not proof that a token has been created, issued, audited or deployed. No sale, reward distribution or investment return is being offered or promised.
+    <h2 class="section-title">Token Allocation</h2>
+
+    <section class="allocation-grid">
+
+      <div class="allocation-card">
+        <h3>Founder Allocation</h3>
+        <div class="amount">26,000 DHAN</div>
+        <div class="percentage">50.98% of total supply</div>
+        <div class="bar">
+          <div class="bar-fill" style="width:50.98%"></div>
+        </div>
+        <p>
+          Proposed Founder allocation, subject to the
+          gradual yearly release schedule described below.
+        </p>
+      </div>
+
+      <div class="allocation-card">
+        <h3>Community Allocation</h3>
+        <div class="amount">25,000 DHAN</div>
+        <div class="percentage">49.02% of total supply</div>
+        <div class="bar">
+          <div class="bar-fill" style="width:49.02%"></div>
+        </div>
+        <p>
+          Proposed allocation for community participation
+          and future ecosystem distribution.
+        </p>
+      </div>
+
+    </section>
+
+    <h2 class="section-title">Supply Distribution Summary</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Allocation</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Founder</td>
+            <td>26,000 DHAN</td>
+            <td>50.98%</td>
+          </tr>
+          <tr>
+            <td>Community</td>
+            <td>25,000 DHAN</td>
+            <td>49.02%</td>
+          </tr>
+          <tr>
+            <td><strong>Total Supply</strong></td>
+            <td><strong>51,000 DHAN</strong></td>
+            <td><strong>100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <section class="stats">
-      <div class="card"><div class="muted">Proposed total supply</div><div class="big">200,000</div><div class="muted">DHAN</div></div>
-      <div class="card"><div class="muted">Proposed network</div><div class="big">CORE</div><div class="muted">Core Blockchain — subject to technical review</div></div>
-      <div class="card"><div class="muted">Proposed decimals</div><div class="big">18</div><div class="muted">Subject to smart-contract implementation</div></div>
-    </section>
+    <h2 class="section-title">Founder Release Schedule</h2>
 
-    <section class="card allocation">
-      <h2>Distribution at a Glance</h2>
-      <p class="muted">Proposed allocation of the 200,000 DHAN total supply.</p>
-      <div class="chart-layout">
-        <div class="donut-wrap">
-          <div class="donut" role="img" aria-label="Proposed allocation chart: Community Rewards 40 percent, Development 20 percent, Ecosystem and DAO 20 percent, Founder Allocation 10 percent, Reserve 10 percent.">
-            <div class="donut-center"><strong>200,000</strong><span>DHAN · Proposed</span></div>
-          </div>
-        </div>
-        <div class="legend">
-          <div class="legend-item"><i class="swatch" style="background:#f1d98b"></i><strong>Community Rewards</strong><span>40% · 80,000</span></div>
-          <div class="legend-item"><i class="swatch" style="background:#c99d43"></i><strong>Development</strong><span>20% · 40,000</span></div>
-          <div class="legend-item"><i class="swatch" style="background:#98712d"></i><strong>Ecosystem &amp; DAO</strong><span>20% · 40,000</span></div>
-          <div class="legend-item"><i class="swatch" style="background:#e8c76e"></i><strong>Founder Allocation</strong><span>10% · 20,000</span></div>
-          <div class="legend-item"><i class="swatch" style="background:#6f5528"></i><strong>Reserve</strong><span>10% · 20,000</span></div>
-        </div>
-      </div>
-    </section>
+    <div class="info-card">
+      <h3>Gradual Yearly Release Plan</h3>
+      <p>
+        Under this proposal, 10% of the remaining locked
+        Founder allocation becomes eligible for release
+        after each completed year. The calculation is based
+        on the remaining balance, not the original allocation.
+      </p>
+    </div>
 
-    <section class="card allocation">
-      <h2>Proposed Allocation Details</h2>
-      <div class="item"><div class="item-top"><strong>Community Rewards</strong><strong>40% · 80,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:40%"></div></div></div>
-      <div class="item"><div class="item-top"><strong>Development</strong><strong>20% · 40,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:20%"></div></div></div>
-      <div class="item"><div class="item-top"><strong>Ecosystem &amp; DAO</strong><strong>20% · 40,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:20%"></div></div></div>
-      <div class="item"><div class="item-top"><strong>Founder Allocation</strong><strong>10% · 20,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:10%"></div></div></div>
-      <div class="item"><div class="item-top"><strong>Reserve</strong><strong>10% · 20,000 DHAN</strong></div><div class="bar"><div class="fill" style="width:10%"></div></div></div>
-    </section>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Completed Year</th>
+            <th>Amount Released</th>
+            <th>Remaining Locked</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Initial Allocation</td>
+            <td>0 DHAN</td>
+            <td>26,000 DHAN</td>
+          </tr>
+          <tr>
+            <td>Year 1</td>
+            <td>2,600 DHAN</td>
+            <td>23,400 DHAN</td>
+          </tr>
+          <tr>
+            <td>Year 2</td>
+            <td>2,340 DHAN</td>
+            <td>21,060 DHAN</td>
+          </tr>
+          <tr>
+            <td>Year 3</td>
+            <td>2,106 DHAN</td>
+            <td>18,954 DHAN</td>
+          </tr>
+          <tr>
+            <td>Year 4</td>
+            <td>1,895.40 DHAN</td>
+            <td>17,058.60 DHAN</td>
+          </tr>
+          <tr>
+            <td>Year 5</td>
+            <td>1,705.86 DHAN</td>
+            <td>15,352.74 DHAN</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <section class="card">
-      <h2>Allocation Purpose</h2>
+    <h2 class="section-title">Community Distribution</h2>
+
+    <div class="info-card">
+      <h3>Community First</h3>
+      <p>
+        The proposed 25,000 DHAN Community Allocation is
+        intended to support participation and the growth
+        of the DHAN ecosystem.
+      </p>
       <ul>
-        <li><strong>Community Rewards:</strong> A proposed pool for possible future community programs, subject to published rules and safeguards.</li>
-        <li><strong>Development:</strong> A proposed budget allocation for software, security reviews, documentation and project infrastructure.</li>
-        <li><strong>Ecosystem &amp; DAO:</strong> A proposed pool for ecosystem initiatives and community-governance experiments, if legally and technically approved.</li>
-        <li><strong>Founder Allocation:</strong> A proposed allocation for the founder; any future release schedule should be disclosed before launch.</li>
-        <li><strong>Reserve:</strong> A proposed reserve for future needs, with transparent rules before any use.</li>
+        <li>Community participation initiatives.</li>
+        <li>Future ecosystem activities and development.</li>
+        <li>Gradual distribution under published rules.</li>
+        <li>Transparent allocation and distribution records.</li>
       </ul>
-    </section>
+      <p style="margin-top:12px;">
+        Detailed eligibility, distribution rates and timelines
+        will be published separately before any distribution begins.
+      </p>
+    </div>
 
-    <section class="card">
-      <h2>Before Any Launch</h2>
-      <ul>
-        <li>Confirm the final supply, allocation and any lock-up or release schedule.</li>
-        <li>Obtain independent smart-contract security review and appropriate legal advice.</li>
-        <li>Publish the verified contract address and clear risk disclosures only after a real deployment.</li>
-        <li>Never share wallet recovery phrases or private keys. No one from the project should ask for them.</li>
-      </ul>
-    </section>
+    <h2 class="section-title">Fixed Supply Commitment</h2>
 
-    <p class="muted">Founder: Dhananjay Kumar Tiwari</p>
-    <p class="muted">This page is informational and does not constitute financial, legal or investment advice. Digital assets can involve substantial risk.</p>
-    <p><a class="back" href="index.html">← Back to DHAN TOKEN website</a></p>
+    <div class="info-card">
+      <h3>Proposed No-New-Mint Policy</h3>
+      <p>
+        The DHAN TOKEN plan is based on a proposed maximum
+        supply of 51,000 DHAN, with no additional tokens
+        intended to be created in the future.
+      </p>
+      <p style="margin-top:12px;">
+        This commitment will only be technically enforced
+        once the final smart contract is deployed with the
+        appropriate supply controls and independently verified.
+      </p>
+    </div>
+
+    <div class="notice">
+      <strong>Important Notice:</strong>
+      This page describes the proposed DHAN TOKEN tokenomics.
+      It does not mean that a live token, smart contract,
+      mining system, wallet distribution or blockchain deployment
+      is already active. Final implementation details will be
+      published after development and verification.
+      This information is not a promise of profit or token value.
+    </div>
+
   </main>
-  <footer>© DHAN TOKEN · Concept-stage documentation</footer>
+
+  <footer>
+    <p><strong>DHAN TOKEN</strong></p>
+    <p>Building a community-focused digital payments ecosystem.</p>
+    <p style="margin-top:8px;">© 2026 DHAN TOKEN. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
